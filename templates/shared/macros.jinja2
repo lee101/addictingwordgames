@@ -554,10 +554,51 @@
         <h1>Free Addicting Word Games</h1>
         <p>Word puzzles, typing games and unlimited Wordle, playable instantly in your browser. No download, no sign-up.</p>
         <div class="awg-hero__cta">
-            <a class="awg-btn awg-btn--primary" href="/wordle">Play Infinite Wordle now</a>
+            <a class="awg-btn awg-btn--primary" href="/wordle" id="hero-wordle">Play Infinite Wordle now</a>
             <a class="awg-btn" href="/typing-tower-defense">Try Typing Tower Defense</a>
             <a class="awg-btn" href="#games">Browse all games</a>
         </div>
+        <div class="awg-daily" aria-label="Today's daily puzzles">
+            <h2>Today's daily puzzles</h2>
+            <div class="awg-daily__row">
+                <a href="/wordle" data-daily="wordle">Wordle<span></span></a>
+                <a href="/grid-blitz" data-daily="grid-blitz">Grid Blitz<span></span></a>
+                <a href="/cipher-break" data-daily="cipher-break">Cipher Break<span></span></a>
+                <a href="/lifeline-hangman" data-daily="lifeline-hangman">Hangman<span></span></a>
+                <a href="/vowel-vault" data-daily="vowel-vault">Vowel Vault<span></span></a>
+            </div>
+        </div>
+        <script>
+        (function () {
+            function get(k) { try { return JSON.parse(localStorage.getItem('awg:' + k)); } catch (e) { return null; } }
+            var d = new Date(), pad = function (n) { return String(n).padStart(2, '0'); };
+            var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+            var y = new Date(d); y.setDate(y.getDate() - 1);
+            var ykey = y.getFullYear() + '-' + pad(y.getMonth() + 1) + '-' + pad(y.getDate());
+            var wn = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5) + 1;
+            var left = 0;
+            document.querySelectorAll('[data-daily]').forEach(function (a) {
+                var g = a.getAttribute('data-daily'), done = false, streak = 0;
+                if (g === 'wordle') {
+                    var w = get('wordle:daily:' + wn), st = get('wordle:stats:daily') || {};
+                    done = !!(w && w.guesses && (w.guesses.length >= 6 || w.guesses.indexOf(w.secret) >= 0));
+                    streak = st.streak && st.last >= wn - 1 ? st.streak : 0;
+                    a.firstChild.textContent = 'Wordle #' + wn;
+                } else {
+                    var s = get(g + ':daily') || {};
+                    done = !!(s.days && s.days[key]);
+                    streak = s.streak && (s.last === key || s.last === ykey) ? s.streak : 0;
+                }
+                if (!done) left++;
+                a.classList.toggle('done', done);
+                a.lastChild.textContent = done ? '\u2713 done' + (streak > 1 ? ' \u00b7 \ud83d\udd25' + streak : '')
+                    : (streak ? '\ud83d\udd25' + streak + ' keep it going' : 'Play today');
+            });
+            var h = document.getElementById('hero-wordle');
+            var wd = get('wordle:daily:' + wn);
+            if (h && !(wd && wd.guesses && wd.guesses.length)) h.textContent = "Play today's Wordle #" + wn;
+        })();
+        </script>
     </section>
 {%- endmacro %}
 
@@ -582,7 +623,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/material-design-lite@1.3.0/dist/material.cyan-pink.min.css"/>
     <link type="text/css" rel="stylesheet" href="{{ static_url }}/css/bootstrap.css"/>
     <link type="text/css" rel="stylesheet" href="{{ static_url }}/css/style.css"/>
-    <link type="text/css" rel="stylesheet" href="{{ static_url }}/css/awg2.css?v=5">
+    <link type="text/css" rel="stylesheet" href="{{ static_url }}/css/awg2.css?v=6">
     <script>
         (function () {
             function load(src, cb) {

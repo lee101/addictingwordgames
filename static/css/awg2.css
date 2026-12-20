@@ -72,3 +72,12 @@ a:hover, a:focus { color: #0b3466; }
 .awg-hero--slim { padding: 18px 16px; }
 .awg-hero--slim h1 { font-size: 28px; }
 .awg-hero a.awg-btn--primary, .awg-hero a.awg-btn--primary:hover { color: #1b1b2f; }
+.awg-daily { margin-top: 18px; }
+.awg-daily h2 { margin: 0 0 8px; font: 700 14px Arial, sans-serif; letter-spacing: .5px; text-transform: uppercase; color: #e0e7ff; }
+.awg-daily__row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.awg-daily__row a { display: flex; flex-direction: column; justify-content: center; min-height: 52px; min-width: 112px; padding: 6px 12px; border-radius: 12px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(255, 255, 255, .3); color: #fff; font: 700 15px Arial, sans-serif; text-decoration: none; box-sizing: border-box; }
+.awg-daily__row a:hover, .awg-daily__row a:focus { background: rgba(0, 0, 0, .35); color: #fff; text-decoration: none; }
+.awg-daily__row a span { font-weight: 400; font-size: 12px; color: #fde68a; margin-top: 2px; }
+.awg-daily__row a.done { background: rgba(22, 163, 74, .35); border-color: #4ade80; }
+.awg-daily__row a.done span { color: #bbf7d0; }
+@media (max-width: 480px) { .awg-daily__row { display: grid; grid-template-columns: 1fr 1fr; } .awg-daily__row a { min-width: 0; } .awg-daily__row a:first-child { grid-column: 1 / -1; } }
