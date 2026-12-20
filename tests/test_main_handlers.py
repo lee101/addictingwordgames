@@ -1,4 +1,5 @@
 """Focused tests for the auth/payment request handlers in main.py."""
+import types
 
 import json
 
@@ -37,6 +38,8 @@ class FakeUser(models_stub.DummyModel):
 @pytest.fixture(autouse=True)
 def fake_models(monkeypatch):
     FakeUser.reset()
+    # never send test purchases to the real analytics collector
+    monkeypatch.setattr(main.th_events, "track", lambda *a, **k: None)
     monkeypatch.setattr(main, "User", FakeUser)
 
 
@@ -119,7 +122,7 @@ def test_create_user_persists_and_returns_success():
 
 def test_charge_for_buy_marks_purchase_on_success(monkeypatch):
     FakeUser.by_email["buyer@example.com"] = FakeUser()
-    monkeypatch.setattr(stripe.Charge, "create", classmethod(lambda cls, **kw: object()))
+    monkeypatch.setattr(stripe.Charge, "create", classmethod(lambda cls, **kw: types.SimpleNamespace(id="ch_test")))
 
     response = _dispatch(
         "/api/buy",
