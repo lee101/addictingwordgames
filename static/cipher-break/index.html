@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cipher Break</title>
+<meta name="theme-color" content="#1c1208">
+<link rel="stylesheet" href="/static/awg-kit/kit.css">
+<link rel="stylesheet" href="/static/awg-kit/kit-snd.css">
+<link rel="stylesheet" href="/static/cipher-break/style.css">
+<script defer src="/static/awg-kit/kit.js"></script>
+<script defer src="/static/cipher-break/quotes.js"></script>
+<script defer src="/static/cipher-break/script.js"></script>
+</head>
+<body class="awg-game cb">
+<header class="kit-top">
+<a class="kit-home" href="/" aria-label="Addicting Word Games home">&larr;<span> All games</span></a>
+<h1>Cipher Break</h1>
+<div class="kit-tools"><button class="kit-ibtn" type="button" data-kit-help aria-label="How to play">?</button><button class="kit-ibtn" type="button" id="stats-btn" aria-label="Statistics">&#9733;</button></div>
+</header>
+<main class="kit-main">
+<div class="cb-modes" role="group" aria-label="Puzzle type">
+<button class="kit-btn primary" id="daily" type="button">Daily cipher</button>
+<button class="kit-btn" id="fresh" type="button">New cipher</button>
+</div>
+<div class="kit-stats">
+<div class="kit-stat"><b id="time">0:00</b><span>Time</span></div>
+<div class="kit-stat"><b id="left">0</b><span>Letters left</span></div>
+<div class="kit-stat"><b id="pen">0</b><span>Penalty</span></div>
+</div>
+<div class="cb-disc-wrap"><svg id="disc" viewBox="-100 -100 200 200" class="cb-disc" aria-hidden="true"></svg></div>
+<div class="cb-quote" id="quote" role="group" aria-label="Coded message" tabindex="0"></div>
+<p class="cb-hint" id="status" aria-live="polite">Select a blank, then type the letter you think it stands for.</p>
+<div class="cb-freq" id="freq" aria-label="Letter frequency of the coded message"></div>
+<div class="cb-kb" id="kb" role="group" aria-label="Letter keyboard"></div>
+<div class="kit-row"><button class="kit-btn" id="reveal" type="button">Reveal letter (+30s)</button><button class="kit-btn" id="check" type="button">Check (+15s)</button><button class="kit-btn" id="clear" type="button">Clear letter</button></div>
+<p class="kit-prov">Sayings are original to this game. Cipher disc and parchment are procedural SVG and CSS.</p>
+</main>
+<template id="help"><h2>How to play Cipher Break</h2><ul><li>Each coded letter stands for one real letter. The same code is always the same letter.</li><li>Select a blank and type your guess. Every matching blank fills in.</li><li>One letter words are usually A or I. Try THE and AND next.</li><li>Reveal and Check add time penalties.</li><li>The Daily cipher is the same for everyone.</li></ul></template>
+</body>
+</html>

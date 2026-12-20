@@ -44,3 +44,15 @@ wordgames.db
 monitors/
 *.supervisor.conf
 supervisord.conf
+
+music_src/*.flac
+music_src/*.wav
+music_src/spec/
+
+# Monitoring runtime state & logs
+.monitoring/
+monitoring/logs/
+monitoring/state/
+monitoring/errors/
+monitor/logs/
+monitors/*.log

@@ -113,7 +113,7 @@
                 alt="20 Questions with AI" width="256"
                 height="256"/></a>
         <a href="/play-game/20-questions-with-ai"
-           title="Play Big Multiplayer Chess!">20 Questions with AI</a>
+           title="Play 20 Questions with AI">20 Questions with AI</a>
 
         <p class="small-description-text small-description-text-featured">
             Guess what Albert Bottington is thinking!</p>
@@ -123,7 +123,7 @@
 {% macro showreadingtimegame() -%}
     <div class="game game-featured mdl-shadow--4dp">
         <a class="game-link" href="/play-game/reading-time"
-           title="20 Questions with AI"><img
+           title="Play Reading Time"><img
                 src="{{ static_url }}/img/reading-time-icon256.webp" loading="lazy" decoding="async"
                 alt="Reading Time Stories" width="256"
                 height="256" style="padding: 25px"/></a>
@@ -150,12 +150,12 @@
 
 {% macro showselfhosted(g, i) -%}
     <div class="game game-featured game-self-hosted mdl-shadow--4dp">
-        <a class="game-link" href="{{ g.path }}" title="Play {{ g.title }}"><img class="game-tile"
-                src="{{ g.tile }}" alt="{{ g.title }} game" width="256" height="256"{% if i > 4 %} loading="lazy"{% endif %}{% if i == 1 %} fetchpriority="high"{% endif %} decoding="async"/></a>
-        <a class="game-title" href="{{ g.path }}">{{ g.title }}</a>
+        <img class="game-tile"
+             src="{{ g.tile }}" alt="{{ g.title }} game" width="256" height="256"{% if i > 4 %} loading="lazy"{% endif %}{% if i == 1 %} fetchpriority="high"{% endif %} decoding="async"/>
+        <a class="game-title" href="{{ g.path }}" aria-label="Play {{ g.title }} now">{{ g.title }}</a>
         {% if g.new %}<span class="game-badge">NEW</span>{% endif %}
         <p class="small-description-text small-description-text-featured">{{ g.tagline }}</p>
-        <a class="game-play" href="{{ g.path }}" aria-label="Play {{ g.title }} now">Play now</a>
+        <span class="game-play" aria-hidden="true">Play now</span>
     </div>
 {%- endmacro %}
 
@@ -476,15 +476,7 @@
 {%- endmacro %}
 
 {% macro templates() -%}
-    <div id="fb-root"></div>
-    <script>(function (d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0];
-        if (d.getElementById(id)) return;
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "//connect.facebook.net/en_GB/all.js#xfbml=1&appId=138831849632195";
-        fjs.parentNode.insertBefore(js, fjs);
-    }(document, 'script', 'facebook-jssdk'));</script>
+    {# Legacy Facebook JS SDK removed in Pass 2 (unused dead third-party load). #}
 {%- endmacro %}
 
 {% macro loadmorebutton() -%}
@@ -608,15 +600,20 @@
             window.has_purchased = false;
             function payPrompt() {
                 if (window.has_purchased) return;
+                try {
+                    if (window.sessionStorage && sessionStorage.getItem('awg_pay_prompted')) return;
+                } catch (e) {}
                 var dialog = document.querySelector('dialog');
                 if (!dialog || !dialog.showModal) return;
                 if (!dialog.open) {
                     dialog.showModal();
+                    try {
+                        if (window.sessionStorage) sessionStorage.setItem('awg_pay_prompted', '1');
+                    } catch (e) {}
                     th('track', 'paywall_open', {surface: 'timed_prompt', plan: 'lifetime'});
                 }
                 var c = dialog.querySelector('.closes-modal');
                 if (c) c.onclick = function () { dialog.close(); };
-                window.setTimeout(payPrompt, 60 * 1000);
             }
             window.signout = function () {
                 if (window.firebase) firebase.auth().signOut().catch(function () {});

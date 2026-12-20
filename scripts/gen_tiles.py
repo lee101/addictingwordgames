@@ -82,6 +82,26 @@ ICONS = {
         + ''.join(tile(128 + 68 * c - 17, 104 + 68 * s - 17, 34, ch)
                   for ch, (c, s) in zip('RINGSO', [(0, -1), (.87, -.5), (.87, .5), (0, 1), (-.87, .5), (-.87, -.5)]))
         + f'<circle cx="128" cy="104" r="22" fill="#ffd166"/>'),
+    'grid-blitz': lambda a: (
+        ''.join(tile(52 + i * 42, 30 + j * 42, 38, ch, fill='#ffd23f' if (i, j) in ((0, 0), (1, 0), (1, 1), (2, 1)) else '#fff')
+                for j, line in enumerate(['GRI', 'DBL', 'ITZ']) for i, ch in enumerate(line))
+        + '<path d="M71 49L113 49L113 91L155 91" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>'),
+    'cipher-break': lambda a: (
+        '<circle cx="128" cy="100" r="66" fill="#e8b04a"/><circle cx="128" cy="100" r="46" fill="#f3e3bf"/><circle cx="128" cy="100" r="9" fill="#7a4a0a"/>'
+        + ''.join(f'<text x="{128 + 56 * c:.1f}" y="{104 + 56 * s:.1f}" font-family="{FONT}" font-weight="900" font-size="14" fill="#2a1a06" text-anchor="middle">{ch}</text>'
+                  for ch, (c, s) in zip('XQKZJVBM', [(0, -1), (.7, -.7), (1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7)]))
+        + '<path d="M128 100l26-26" stroke="#7a1f1f" stroke-width="6" stroke-linecap="round"/>'),
+    'lifeline-hangman': lambda a: (
+        '<path d="M128 24c-36 0-56 28-48 56 6 18 26 36 48 42 22-6 42-24 48-42 8-28-12-56-48-56z" fill="#ef4444"/>'
+        '<path d="M128 24c-12 16-16 42-8 98M128 24c12 16 16 42 8 98" stroke="#fde68a" stroke-width="5" fill="none"/>'
+        '<path d="M104 112l16 38M152 112l-16 38" stroke="#78350f" stroke-width="3"/><rect x="112" y="148" width="32" height="22" rx="4" fill="#92400e"/>'
+        '<circle cx="86" cy="150" r="5" fill="#d6a45f"/><circle cx="170" cy="150" r="5" fill="#d6a45f"/>'),
+    'vowel-vault': lambda a: (
+        '<circle cx="128" cy="98" r="68" fill="#cbd5e1"/><circle cx="128" cy="98" r="58" fill="#94a3b8"/>'
+        + ''.join(f'<circle cx="{128 + 64 * c:.1f}" cy="{98 + 64 * s:.1f}" r="5" fill="#fcd34d"/>' for c, s in [(0, -1), (.87, -.5), (.87, .5), (0, 1), (-.87, .5), (-.87, -.5)])
+        + '<circle cx="128" cy="98" r="30" fill="#1e293b"/>'
+        + ''.join(f'<text x="{128 + 17 * c:.1f}" y="{103 + 17 * s:.1f}" font-family="{FONT}" font-weight="900" font-size="14" fill="#fcd34d" text-anchor="middle">{ch}</text>'
+                  for ch, (c, s) in zip('AEIOU', [(0, -1), (.95, -.3), (.59, .8), (-.59, .8), (-.95, -.3)]))),
 }
 
 EXISTING = {'word-detective', 'speed-speller', 'word-duel', 'word-evolution', 'syllable-shuffle'}

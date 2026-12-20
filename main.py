@@ -137,7 +137,7 @@ class BaseHandler(webapp2.RequestHandler):
         #         )
         #         return user
         # ======== use session cookie user
-        anonymous_cookie = self.request.cookies.curent_cursor('wsuser', None)
+        anonymous_cookie = self.request.cookies.get('wsuser', None)
         if anonymous_cookie is None:
             cookie_value = utils.random_string()
             self.response.set_cookie('wsuser', cookie_value, max_age=15724800)
@@ -579,6 +579,30 @@ class WordRingHandler(webapp2.RequestHandler):
         self.response.write(template.render())
 
 
+class GridBlitzHandler(webapp2.RequestHandler):
+    def get(self):
+        template = JINJA_ENVIRONMENT.get_template("/static/grid-blitz/index.html")
+        self.response.write(template.render())
+
+
+class CipherBreakHandler(webapp2.RequestHandler):
+    def get(self):
+        template = JINJA_ENVIRONMENT.get_template("/static/cipher-break/index.html")
+        self.response.write(template.render())
+
+
+class LifelineHangmanHandler(webapp2.RequestHandler):
+    def get(self):
+        template = JINJA_ENVIRONMENT.get_template("/static/lifeline-hangman/index.html")
+        self.response.write(template.render())
+
+
+class VowelVaultHandler(webapp2.RequestHandler):
+    def get(self):
+        template = JINJA_ENVIRONMENT.get_template("/static/vowel-vault/index.html")
+        self.response.write(template.render())
+
+
 class SitemapHandler(webapp2.RequestHandler):
     def get(self):
         titles = list(games.keys())
@@ -594,7 +618,7 @@ class LoadGamesHandler(BaseHandler):
             cursor = self.request.get('cursor')
             games, next_page_cursor = get_rand_order_page(cursor, urltitle)
             extraParams = {'games': games,
-                           'next_page_cursor': str(next_page_cursor.decode("utf-8"))}
+                           'next_page_cursor': next_page_cursor or ''}
         except Exception as err:
             logger.error(Exception)
             logger.error(err)
@@ -602,6 +626,7 @@ class LoadGamesHandler(BaseHandler):
 
             traceback.print_exc()
             self.response.write(err)
+            return
         self.render('/templates/loadgames.jinja2', extraParams)
 
 
@@ -1076,53 +1101,25 @@ class ChargeForBuyHandler(BaseHandler):
                 # idempotency_key=user.id
             )
         except stripe.error.CardError as e:
-            logger.error(e)
-            print(e)
             # Since it's a decline, stripe.error.CardError will be caught
-            body = e.json_body
-            err = body.cursor('error', {})
-
-            print("Status is: %s" % e.http_status)
-            print("Type is: %s" % err.cursor('type'))
-            print("Code is: %s" % err.cursor('code'))
-            # param is '' in this case
-            print("Param is: %s" % err.cursor('param'))
-            print("Message is: %s" % err.cursor('message'))
-        except stripe.error.RateLimitError as e:
             logger.error(e)
-            print(e)
-            # Too many   requests made to the API too quickly
-            pass
-        except stripe.error.InvalidRequestError as e:
-            logger.error(e)
-            print(e)
-            # Invalid parameters were supplied to Stripe's API
-            pass
-        except stripe.error.AuthenticationError as e:
-            logger.error(e)
-            print(e)
-            # Authentication with Stripe's API failed
-            # (maybe you changed API keys recently)
-            pass
-        except stripe.error.APIConnectionError as e:
-            logger.error(e)
-            print(e)
-            # Network communication with Stripe failed
-            pass
+            err = e.json_body.get('error', {})
+            logger.error("Stripe decline status=%s type=%s code=%s param=%s message=%s",
+                         e.http_status, err.get('type'), err.get('code'),
+                         err.get('param'), err.get('message'))
+            self.payment_failed(402)
+            return
         except stripe.error.StripeError as e:
+            # Rate limits, invalid parameters, auth or connection failures
             logger.error(e)
-            print(e)
-            # Display a very generic error to the user, and maybe send
-            # yourself an email
-            pass
+            self.payment_failed(402)
+            return
         except Exception as e:
             # Something else happened, completely unrelated to Stripe
             logger.error(e)
-            print(e)
-            self.response.write(json.dumps({'success': False}))
+            self.payment_failed(500)
             return
-        # TODO save inside else to be strict
-        # else:
+
         user.has_purchased = True
         User.save(user)
         th_events.track('purchase', user.id or email, {'revenue': 1.99, 'currency': 'USD', 'plan': 'lifetime',
@@ -1132,6 +1129,11 @@ class ChargeForBuyHandler(BaseHandler):
         self.response.headers['Content-Type'] = 'application/json'
 
         self.response.write(json.dumps({'success': True}))
+
+    def payment_failed(self, status):
+        self.response.status = status
+        self.response.headers['Content-Type'] = 'application/json'
+        self.response.write(json.dumps({'success': False}))
 
 
 # class Thumbnailer(webapp2.RequestHandler):
@@ -1210,6 +1212,10 @@ routes = [
     ('/word-evolution', WordEvolutionHandler),
     ('/syllable-shuffle', SyllableShuffleHandler),
     ('/word-ring', WordRingHandler),
+    ('/grid-blitz', GridBlitzHandler),
+    ('/cipher-break', CipherBreakHandler),
+    ('/lifeline-hangman', LifelineHangmanHandler),
+    ('/vowel-vault', VowelVaultHandler),
     ('/game/(.*)', GameHandler),
     ('/play-game/(.*)', PlayGameHandler),
     ('/games', GamesPageHandler),

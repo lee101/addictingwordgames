@@ -1,0 +1,16 @@
+{
+ "id": "defeat",
+ "seed": 7108,
+ "tokens": 450,
+ "style": "instrumental, no vocals, short gentle sad resolve, soft strings and piano, descending, 70 BPM",
+ "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+ "model": "m-a-p/YuE2-3B",
+ "vae": "m-a-p/YuE2-Vae",
+ "ode_steps": 32,
+ "cot": "full",
+ "quantization": "fp8",
+ "seconds": 18.0,
+ "truncated": "{'abc': False, 'semantic': True}",
+ "gen_s": 159,
+ "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music"
+}

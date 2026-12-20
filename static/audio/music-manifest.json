@@ -1,0 +1,315 @@
+{
+ "generated": "2026-11-10",
+ "generator": "scripts/gen_music.py + scripts/process_music.py",
+ "local_only": true,
+ "runpod_used": false,
+ "license_note": "YuE2 weights used under the project owner permission recorded in omniserve-native/performance/yue2-music.md",
+ "post": "ffmpeg loudnorm (I=-17 LUFS loops, -14 stings), 2.0 s equal-power crossfade tail-into-head for seamless loops, libopus 40k + libmp3lame 64k",
+ "provenance": "AI generated instrumental music (YuE2), not human composed",
+ "tracks": [
+  {
+   "id": "calm",
+   "title": "Drift",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, calm ambient piano, soft pads, slow, gentle, relaxing, loopable, 72 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7101,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 60.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 276,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 57.84,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 1.210787983499246,
+   "loudness": {
+    "lufs": -16.1,
+    "lra": 6.9,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-calm.ogg",
+     "bytes": 341236,
+     "sha256": "02461f512fbcbaa05c9f9ff0962b831654ae99e2664c075e3a055bdd3c05caaf"
+    },
+    "mp3": {
+     "file": "awg-calm.mp3",
+     "bytes": 463351,
+     "sha256": "ea230340cf50702159e06f9f84840add825460dbc010d6ef097299b8c59070f3"
+    }
+   }
+  },
+  {
+   "id": "defeat",
+   "title": "Soft Landing",
+   "role": "sting",
+   "prompt": "instrumental, no vocals, short gentle sad resolve, soft strings and piano, descending, 70 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7108,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 450,
+   "source_seconds": 18.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 159,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 9.0,
+   "crossfade_seconds": null,
+   "seam_step_ratio": null,
+   "loudness": {
+    "lufs": -12.7,
+    "lra": 3.1,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-defeat.ogg",
+     "bytes": 56432,
+     "sha256": "b0169ede62f30c93f0aed8a0de0cb613fbd8a4bc73cd3cc5ea5a9f367a00e80d"
+    },
+    "mp3": {
+     "file": "awg-defeat.mp3",
+     "bytes": 72559,
+     "sha256": "191cce2ff16bab402524d208749883d8da964493cd4ba519af99034fad811b9c"
+    }
+   }
+  },
+  {
+   "id": "focus",
+   "title": "Marimba Maze",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, minimal marimba and plucks, thoughtful puzzle solving, light pulse, 100 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7106,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 60.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 323,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 58.0,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 0.8524565499859751,
+   "loudness": {
+    "lufs": -15.3,
+    "lra": 3.0,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-focus.ogg",
+     "bytes": 321163,
+     "sha256": "2a36def2ee9e6c0ced8b4caf1bbca2ef399aa08999e7733a075c1fdc692a0c15"
+    },
+    "mp3": {
+     "file": "awg-focus.mp3",
+     "bytes": 464605,
+     "sha256": "1d93d71396e91c7676155e5e119b0d8a606b369ed788d32de8a00298e1c4aa69"
+    }
+   }
+  },
+  {
+   "id": "lofi",
+   "title": "Late Study",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, lofi hip hop, mellow electric piano, vinyl warmth, relaxed drums, 80 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7104,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 60.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 307,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 57.91,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 0.2871857675755381,
+   "loudness": {
+    "lufs": -16.3,
+    "lra": 3.1,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-lofi.ogg",
+     "bytes": 329625,
+     "sha256": "057de151b97a6d5480d16450f1be13fb65bf0de9c70aa2f29e5a06796057948f"
+    },
+    "mp3": {
+     "file": "awg-lofi.mp3",
+     "bytes": 463769,
+     "sha256": "075b14b9189935294c50aa4dc289f77ecc2d461e638770d8300aa9484f6024de"
+    }
+   }
+  },
+  {
+   "id": "night",
+   "title": "After Hours",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, dreamy night synth, airy arpeggios, soft bass, spacious, 90 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7105,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 60.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 489,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 57.82,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 0.7610365144267854,
+   "loudness": {
+    "lufs": -16.3,
+    "lra": 5.6,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-night.ogg",
+     "bytes": 359594,
+     "sha256": "726be732a9f213bfdab23657ee46e088a1c32838d1a80a5a8a37e75ae8ff52d0"
+    },
+    "mp3": {
+     "file": "awg-night.mp3",
+     "bytes": 463142,
+     "sha256": "e7843a2910e447276d4141c6840c04d16b7171870377458a0eae4f1adfd6ca3f"
+    }
+   }
+  },
+  {
+   "id": "tense",
+   "title": "Countdown",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, tense suspense, ticking percussion, low strings, urgent pulse, 132 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7103,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 60.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 492,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 57.8,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 1.511265695820102,
+   "loudness": {
+    "lufs": -14.6,
+    "lra": 5.4,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-tense.ogg",
+     "bytes": 323022,
+     "sha256": "fff4e8df63d2c11607f3bd6095e92055da2dacff87341bc100c8f9dc8ed162ad"
+    },
+    "mp3": {
+     "file": "awg-tense.mp3",
+     "bytes": 462933,
+     "sha256": "5ed9b36bb3a7205c131d5843fa0fe345e416a8d85edc29d140978b2d71271852"
+    }
+   }
+  },
+  {
+   "id": "upbeat",
+   "title": "Bounce",
+   "role": "loop",
+   "prompt": "instrumental, no vocals, upbeat playful pop, bouncy pizzicato, light drums, cheerful, 120 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7102,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 1500,
+   "source_seconds": 42.7,
+   "truncated": "{'abc': False, 'semantic': False}",
+   "generation_seconds": 202,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 40.64,
+   "crossfade_seconds": 2.0,
+   "seam_step_ratio": 2.449011228701243,
+   "loudness": {
+    "lufs": -16.9,
+    "lra": 3.6,
+    "true_peak_dbtp": -3.9
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-upbeat.ogg",
+     "bytes": 237538,
+     "sha256": "f4f15ca055193aa3b6c669ca642d1c28d01ea2d6a47e39d9dec4bc4fd4e15284"
+    },
+    "mp3": {
+     "file": "awg-upbeat.mp3",
+     "bytes": 325634,
+     "sha256": "3d1e43f1b965f06a7f097ace0c489467206d15a8dbda3d5d47fe8211e545304b"
+    }
+   }
+  },
+  {
+   "id": "victory",
+   "title": "Vault Open",
+   "role": "sting",
+   "prompt": "instrumental, no vocals, short triumphant fanfare, bright brass and bells, celebratory, 110 BPM",
+   "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+   "seed": 7107,
+   "model": "m-a-p/YuE2-3B",
+   "vae": "m-a-p/YuE2-Vae",
+   "ode_steps": 32,
+   "cot": "full",
+   "quantization": "fp8",
+   "max_semantic_tokens": 450,
+   "source_seconds": 18.0,
+   "truncated": "{'abc': False, 'semantic': True}",
+   "generation_seconds": 121,
+   "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music",
+   "loop_seconds": 9.0,
+   "crossfade_seconds": null,
+   "seam_step_ratio": null,
+   "loudness": {
+    "lufs": -14.1,
+    "lra": 3.0,
+    "true_peak_dbtp": -1.5
+   },
+   "files": {
+    "ogg": {
+     "file": "awg-victory.ogg",
+     "bytes": 49962,
+     "sha256": "d216c5771ae189ad5c0fc8bc2b723ad52376919b2fb9e91d5272453202b39c05"
+    },
+    "mp3": {
+     "file": "awg-victory.mp3",
+     "bytes": 72559,
+     "sha256": "f625016b63e5169e581d7b9f841d36bb4589a7ed26411717d767cc4ff12e465f"
+    }
+   }
+  }
+ ]
+}

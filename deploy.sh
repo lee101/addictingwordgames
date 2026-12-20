@@ -21,6 +21,8 @@ fi
 echo -e "\n${YELLOW}Step 2: Syncing static files to R2${NC}"
 R2_ENDPOINT="https://f76d25b8b86cfa5638f43016510d8f77.r2.cloudflarestorage.com"
 
+# Pre-R2 secret & sensitive-file scan (gitleaks + redacted rules)
+/usr/bin/python3 /nvme0n1-disk/code/monitoring/r2_secret_guard.py ./static || exit 1
 aws s3 sync ./static s3://addictingwordgamesstatic/static --endpoint-url "$R2_ENDPOINT"
 
 echo -e "${GREEN}Static files synced to R2${NC}"

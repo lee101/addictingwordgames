@@ -73,5 +73,28 @@ POSTS = [
             ('p', 'Small daily sessions help muscle memory settle in. Keep the sessions light, celebrate each personal best, and enjoy watching your numbers rise. Ready to begin? Pick a game below and start typing.'),
         ],
     },
+    {
+        'slug': 'daily-word-puzzle-habits',
+        'title': 'Daily Word Puzzle Habits: Cryptograms, Grids and Vaults',
+        'description': 'Build a five minute daily puzzle routine with Grid Blitz, Cipher Break, Lifeline Hangman and Vowel Vault, with tips for each.',
+        'date': '2026-11-10',
+        'cta': ('/cipher-break', 'Crack today\'s cipher'),
+        'cta2': ('/grid-blitz', 'Play the Daily grid'),
+        'body': [
+            ('p', 'A daily puzzle works best when it is short, fresh and slightly different each day. Four newer games on Addicting Word Games each offer a daily challenge that is the same for every player, so you can compare notes and keep a streak.'),
+            ('h2', 'Cipher Break: learn to read letter patterns'),
+            ('p', 'A cryptogram swaps every letter for another. Start with one letter words, which are nearly always A or I, then look for common short words such as THE, AND and YOU. Double letters in the code are often EE, LL, SS or OO. Each correct guess fills every matching blank, so progress snowballs quickly.'),
+            ('h2', 'Grid Blitz: scan before you swipe'),
+            ('p', 'Spend the first few seconds looking for endings such as ING, ED and ER, and for the golden tile that doubles a word. Short words buy time, but a single long word adds five seconds, so hunt for one early.'),
+            ('ul', ['Look for plurals and past tenses of words you already found.', 'Try typing a word instead of swiping when your thumb is slow.', 'Review the missed words at the end to train your eye.']),
+            ('h2', 'Lifeline Hangman: spend lifelines wisely'),
+            ('p', 'Guess common vowels and consonants first, but save coins for the words that really trap you. A Lantern reveal early can be worth more than a Spare Sandbag late.'),
+            ('h2', 'Vowel Vault: think in consonant skeletons'),
+            ('p', 'Say the consonants out loud and try different vowels between them. Many answers can fit one skeleton, and the game accepts any real word that does.'),
+            ('h2', 'A five minute routine'),
+            ('ul', ['Cipher Break daily for a calm start.', 'One Grid Blitz round to wake up your pattern sense.', 'A Vowel Vault round when you want speed.', 'Lifeline Hangman for a relaxed finish.']),
+            ('p', 'Your best scores and streaks are stored in your browser, so there is nothing to sign up for. Pick one game, play today\'s puzzle and come back tomorrow.'),
+        ],
+    },
 ]
 BY_SLUG = {p['slug']: p for p in POSTS}

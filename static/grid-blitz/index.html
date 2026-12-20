@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grid Blitz</title>
+<meta name="theme-color" content="#0b1d3a">
+<link rel="stylesheet" href="/static/awg-kit/kit.css">
+<link rel="stylesheet" href="/static/awg-kit/kit-snd.css">
+<link rel="stylesheet" href="/static/grid-blitz/style.css">
+<script defer src="/static/awg-kit/kit.js"></script>
+<script defer src="/static/grid-blitz/script.js"></script>
+</head>
+<body class="awg-game gb">
+<header class="kit-top">
+<a class="kit-home" href="/" aria-label="Addicting Word Games home">&larr;<span> All games</span></a>
+<h1>Grid Blitz</h1>
+<div class="kit-tools"><button class="kit-ibtn" type="button" data-kit-help aria-label="How to play">?</button><button class="kit-ibtn" type="button" id="stats-btn" aria-label="Statistics">&#9733;</button></div>
+</header>
+<main class="kit-main">
+<section id="menu" class="kit-card gb-menu">
+<h2>Trace words across the grid</h2>
+<p>Swipe through touching letters or just type. Long words add seconds. One golden tile doubles any word it is in.</p>
+<div class="kit-row">
+<button class="kit-btn primary" id="play-daily" type="button">Daily grid</button>
+<button class="kit-btn" id="play-free" type="button">Free play</button>
+<label class="gb-size">Grid <select id="size" aria-label="Grid size"><option value="4">4 x 4</option><option value="5">5 x 5</option></select></label>
+</div>
+<p id="menu-note" class="gb-note"></p>
+</section>
+<section id="game" hidden>
+<div class="kit-stats">
+<div class="kit-stat"><b id="score">0</b><span>Score</span></div>
+<div class="kit-stat"><b id="time">90</b><span>Seconds</span></div>
+<div class="kit-stat"><b id="count">0</b><span>Words</span></div>
+</div>
+<div class="gb-bar" aria-hidden="true"><i id="bar"></i></div>
+<div class="gb-current" id="current" aria-live="polite">&nbsp;</div>
+<div class="gb-board-wrap">
+<div class="gb-board" id="board" role="group" aria-label="Letter grid"></div>
+<svg class="gb-trail" id="trail" aria-hidden="true"></svg>
+<div class="gb-pops" id="pops" aria-hidden="true"></div>
+</div>
+<form id="typeform" class="gb-type" autocomplete="off">
+<input id="word-input" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="12" placeholder="Or type a word and press Enter" aria-label="Type a word from the grid">
+<button class="kit-btn primary" type="submit">Enter</button>
+<button class="kit-btn" type="button" id="clear">Clear</button>
+</form>
+<div class="gb-found" id="found" aria-label="Found words"></div>
+<div class="kit-row"><button class="kit-btn" id="shuffle-btn" type="button">Rotate grid</button><button class="kit-btn" id="end-btn" type="button">End round</button></div>
+</section>
+<p class="kit-prov">Art is procedural CSS and canvas, drawn for this game. Word list: WordNet lemmas filtered by common usage.</p>
+</main>
+<template id="help"><h2>How to play Grid Blitz</h2><ul><li>Drag across touching letters (including diagonals) or type a word and press Enter.</li><li>Words need 3 or more letters and each tile is used once per word.</li><li>4+ letter words add 2 seconds, 6+ add 5. Find the golden tile for double points.</li><li>The Daily grid is the same for everyone each day.</li></ul></template>
+</body>
+</html>

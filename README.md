@@ -14,6 +14,10 @@ http://www.addictingwordgames.com is a puzzle games portal.
 
 **Typing Game** (`/typing-game`) - Catch falling letters before they hit the bottom! Test your typing speed.
 
+**Grid Blitz** (`/grid-blitz`), **Cipher Break** (`/cipher-break`), **Lifeline Hangman** (`/lifeline-hangman`) and **Vowel Vault** (`/vowel-vault`) share `static/awg-kit/` (daily seeds, local bests, share, sound/music widget, WordNet-derived word lists built by `scripts/build_wordlists.py`). Their how-to-play, FAQ, HowTo/FAQPage JSON-LD and cross-links live in `game_content.py` and are injected by `seo_pages.py`.
+
+Music: `scripts/gen_music.py` renders instrumental tracks with YuE2 on the local GPU (broker lease on :8791, serial, never RunPod); `scripts/process_music.py` loudness-normalises, makes seamless loops and writes `static/audio/awg-*.ogg|mp3` plus `static/audio/music-manifest.json` (prompts, seeds, model, loudness). Music is AI generated and defaults to starting only after the first user gesture, with a persistent mute/volume control. Tests: `.venv/bin/python -m pytest tests/test_new_games.py`.
+
 ## Setup
 
 ```bash

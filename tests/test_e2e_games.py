@@ -75,6 +75,10 @@ class TestE2EGames:
             ('Word Evolution', '/word-evolution'),
             ('Syllable Shuffle', '/syllable-shuffle'),
             ('Word Ring Puzzle', '/word-ring'),
+            ('Grid Blitz', '/grid-blitz'),
+            ('Cipher Break', '/cipher-break'),
+            ('Lifeline Hangman', '/lifeline-hangman'),
+            ('Vowel Vault', '/vowel-vault'),
         ]
         for name, url in games:
             assert name in body, f'{name} not found on homepage'
@@ -301,6 +305,25 @@ class TestE2EGames:
             assert 'music-toggle' in body, f'{url} missing music-toggle'
             assert 'music-next' in body, f'{url} missing music-next'
             assert 'song-name' in body, f'{url} missing song-name'
+
+    def test_new_games_load_with_seo_and_music_kit(self):
+        for url, marker in (('/grid-blitz', 'id="board"'), ('/cipher-break', 'id="quote"'),
+                            ('/lifeline-hangman', 'id="kb"'), ('/vowel-vault', 'id="word"')):
+            status, body = fetch(url)
+            assert status == 200
+            assert marker in body
+            assert 'awg-kit/kit.js' in body
+            assert 'FAQPage' in body and 'Frequently asked questions' in body
+            assert 'rel="canonical"' in body
+
+    def test_new_game_assets_and_llms(self):
+        for p in ('/static/awg-kit/kit.js', '/static/awg-kit/words.txt', '/static/awg-kit/common.txt', '/static/cipher-break/quotes.js'):
+            status, _ = fetch(p)
+            assert status == 200, p
+        status, body = fetch('/llms.txt')
+        assert status == 200
+        for p in ('/grid-blitz', '/cipher-break', '/lifeline-hangman', '/vowel-vault'):
+            assert p in body
 
     # 404 test
     def test_nonexistent_page_returns_404(self):

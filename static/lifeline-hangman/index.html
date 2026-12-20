@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lifeline Hangman</title>
+<meta name="theme-color" content="#0e7490">
+<link rel="stylesheet" href="/static/awg-kit/kit.css">
+<link rel="stylesheet" href="/static/awg-kit/kit-snd.css">
+<link rel="stylesheet" href="/static/lifeline-hangman/style.css">
+<script defer src="/static/awg-kit/kit.js"></script>
+<script defer src="/static/lifeline-hangman/script.js"></script>
+</head>
+<body class="awg-game lh">
+<header class="kit-top">
+<a class="kit-home" href="/" aria-label="Addicting Word Games home">&larr;<span> All games</span></a>
+<h1>Lifeline Hangman</h1>
+<div class="kit-tools"><button class="kit-ibtn" type="button" data-kit-help aria-label="How to play">?</button><button class="kit-ibtn" type="button" id="stats-btn" aria-label="Statistics">&#9733;</button></div>
+</header>
+<main class="kit-main">
+<div class="lh-modes" role="group" aria-label="Mode"><button class="kit-btn primary" id="daily" type="button">Daily word</button><button class="kit-btn" id="run" type="button">Endless run</button></div>
+<div class="kit-stats">
+<div class="kit-stat"><b id="coins">0</b><span>Coins</span></div>
+<div class="kit-stat"><b id="streak">0</b><span>Run</span></div>
+<div class="kit-stat"><b id="lives">6</b><span>Sandbags</span></div>
+</div>
+<div class="lh-scene" id="scene" aria-hidden="true">
+<svg viewBox="0 0 400 300" id="svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="sk1" stop-color="#38bdf8"/><stop offset="1" id="sk2" stop-color="#bae6fd"/></linearGradient>
+<linearGradient id="bal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ef4444"/><stop offset=".33" stop-color="#fbbf24"/><stop offset=".66" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+</defs>
+<rect width="400" height="300" fill="url(#sky)"/>
+<g class="sun"><circle cx="330" cy="50" r="22" fill="#fde68a"/></g>
+<g class="cl c1"><ellipse cx="70" cy="60" rx="40" ry="12" fill="#fff" opacity=".85"/><ellipse cx="95" cy="52" rx="26" ry="12" fill="#fff" opacity=".85"/></g>
+<g class="cl c2"><ellipse cx="250" cy="110" rx="46" ry="13" fill="#fff" opacity=".7"/><ellipse cx="226" cy="102" rx="24" ry="11" fill="#fff" opacity=".7"/></g>
+<path d="M0 250 Q60 215 130 245 T270 240 T400 235 V300 H0Z" fill="#4d7c0f"/>
+<path d="M0 270 Q90 245 190 268 T400 262 V300 H0Z" fill="#3f6212"/>
+<g id="town" fill="#fef3c7"><rect x="20" y="258" width="22" height="16"/><path d="M17 258l14-12 14 12z" fill="#b45309"/><rect x="330" y="255" width="28" height="20"/><path d="M326 255l18-14 18 14z" fill="#b45309"/></g>
+<g id="balloon"><g id="bsway">
+<path d="M200 20c-52 0-82 40-70 80 8 26 38 52 70 62 32-10 62-36 70-62 12-40-18-80-70-80z" fill="url(#bal)"/>
+<path d="M200 20c-18 24-24 60-14 142M200 20c18 24 24 60 14 142" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+<ellipse cx="170" cy="60" rx="10" ry="22" fill="#fff" opacity=".25" transform="rotate(20 170 60)"/>
+<path d="M170 150L186 196M230 150L214 196" stroke="#78350f" stroke-width="2"/>
+<rect x="182" y="194" width="36" height="24" rx="4" fill="#92400e"/><rect x="182" y="194" width="36" height="6" rx="3" fill="#b45309"/>
+<g id="bags"></g>
+</g></g>
+<g id="boom" opacity="0"><text x="200" y="262" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" stroke="#b91c1c" stroke-width="2">LANDED</text></g>
+</svg>
+</div>
+<div class="lh-word" id="word" role="img" aria-label="Hidden word"></div>
+<p class="lh-msg" id="msg" aria-live="polite">Guess a letter.</p>
+<div class="lh-lifelines" role="group" aria-label="Lifelines">
+<button class="kit-btn" id="l1" type="button"><b>1</b> Lantern <span class="lh-cost">3</span></button>
+<button class="kit-btn" id="l2" type="button"><b>2</b> Wind Check <span class="lh-cost">4</span></button>
+<button class="kit-btn" id="l3" type="button"><b>3</b> Spare Sandbag <span class="lh-cost">5</span></button>
+</div>
+<div class="lh-kb" id="kb" role="group" aria-label="Letters"></div>
+<p class="kit-prov">Balloon scene is procedural SVG and CSS drawn for this game. Words come from a WordNet-based common-word list.</p>
+</main>
+<template id="help"><h2>How to play Lifeline Hangman</h2><ul><li>Guess letters to reveal the hidden word.</li><li>Each wrong letter drops a sandbag. At zero the balloon lands.</li><li>Solve words to earn coins and spend them on lifelines (press 1, 2 or 3).</li><li>Lantern reveals a letter. Wind Check clears wrong letters. Spare Sandbag restores one.</li></ul></template>
+</body>
+</html>

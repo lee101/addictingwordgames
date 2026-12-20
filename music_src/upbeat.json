@@ -1,0 +1,16 @@
+{
+ "id": "upbeat",
+ "seed": 7102,
+ "tokens": 1500,
+ "style": "instrumental, no vocals, upbeat playful pop, bouncy pizzicato, light drums, cheerful, 120 BPM",
+ "lyrics": "[Verse]\n(instrumental, no singing)\n[Chorus]\n(instrumental, no singing)",
+ "model": "m-a-p/YuE2-3B",
+ "vae": "m-a-p/YuE2-Vae",
+ "ode_steps": 32,
+ "cot": "full",
+ "quantization": "fp8",
+ "seconds": 42.7,
+ "truncated": "{'abc': False, 'semantic': False}",
+ "gen_s": 202,
+ "runtime": "yue-cog local_gen path, YuE2 pinned bd90e4cc, box GPU broker lease owner awg-music"
+}

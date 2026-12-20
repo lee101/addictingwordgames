@@ -31,6 +31,14 @@ SELF_HOSTED = {
                            tagline='Crack the case! Guess the mystery word from its definition and first letter. Use hints wisely.'),
     'word-ring': dict(title='Word Ring Puzzle', short='Word Ring', path='/word-ring', colors=('#a16207', '#713f12'),
                       tagline='Build words from a ring of letters and clear each puzzle.'),
+    'grid-blitz': dict(new=True, title='Grid Blitz', short='Grid Blitz', path='/grid-blitz', colors=('#16407a', '#08142b'),
+                       tagline='Trace words across a glossy letter grid. Daily board, golden tile bonuses, bonus time for long words.'),
+    'cipher-break': dict(new=True, title='Cipher Break', short='Cipher Break', path='/cipher-break', colors=('#5b3a1e', '#1c1208'),
+                         tagline='Crack the code: decode a daily cryptogram one substitution at a time with frequency clues.'),
+    'lifeline-hangman': dict(new=True, title='Lifeline Hangman', short='Lifeline Hangman', path='/lifeline-hangman', colors=('#0e7490', '#1e1b4b'),
+                             tagline='Save the balloon! Hangman with coin powered lifelines, a daily word and win streaks.'),
+    'vowel-vault': dict(new=True, title='Vowel Vault', short='Vowel Vault', path='/vowel-vault', colors=('#7c3aed', '#1e1b4b'),
+                        tagline='Words with the vowels stolen. Crack ten vaults before the clock runs out.'),
 }
 EXISTING_LOGOS = {'word-detective', 'speed-speller', 'word-duel', 'word-evolution', 'syllable-shuffle'}
 for _slug, _m in SELF_HOSTED.items():
@@ -42,7 +50,7 @@ BY_PATH = {m['path']: m for m in SELF_HOSTED.values()}
 
 SIBLINGS = [
     ('Word Smashing', 'https://wordsmashing.com', 'Slide letters, smash words'),
-    ('reWord Game', 'https://rewordgame.com', 'Swap words to make sense'),
+    ('reWord Game', 'https://rewordgame.v5games.com', 'Swap words to make sense'),
     ('Multiplication Master', 'https://multiplicationmaster.com', 'Fast-paced maths puzzles'),
     ('Big Multiplayer Chess', 'https://bigmultiplayerchess.com', '6+ player online chess'),
     ('V5 Games', 'https://v5games.com', 'More free browser games'),

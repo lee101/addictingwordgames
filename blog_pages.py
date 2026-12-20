@@ -26,6 +26,15 @@ FOOT = (
 )
 
 
+def crumbs(title, path):
+    items = [('Addicting Word Games', SITE + '/')]
+    if path != '/blog':
+        items.append(('Blog', SITE + '/blog'))
+    items.append((title.split(' | ')[0], SITE + path))
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
+
+
 def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
     url = SITE + path
     img = SITE + og
@@ -39,7 +48,8 @@ def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
         f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
         f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
-        f'<link rel="icon" href="/favicon.ico"><script type="application/ld+json">{json.dumps(ld)}</script>{CSS}</head>'
+        f'<link rel="icon" href="/favicon.ico"><script type="application/ld+json">{json.dumps(ld)}</script>'
+        f'<script type="application/ld+json">{json.dumps(crumbs(title, path))}</script>{CSS}</head>'
         f'<body><div class="bl">{NAV}{inner}{FOOT}</div></body></html>'
     )
 

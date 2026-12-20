@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vowel Vault</title>
+<meta name="theme-color" content="#1e1b4b">
+<link rel="stylesheet" href="/static/awg-kit/kit.css">
+<link rel="stylesheet" href="/static/awg-kit/kit-snd.css">
+<link rel="stylesheet" href="/static/vowel-vault/style.css">
+<script defer src="/static/awg-kit/kit.js"></script>
+<script defer src="/static/vowel-vault/script.js"></script>
+</head>
+<body class="awg-game vv">
+<header class="kit-top">
+<a class="kit-home" href="/" aria-label="Addicting Word Games home">&larr;<span> All games</span></a>
+<h1>Vowel Vault</h1>
+<div class="kit-tools"><button class="kit-ibtn" type="button" data-kit-help aria-label="How to play">?</button><button class="kit-ibtn" type="button" id="stats-btn" aria-label="Statistics">&#9733;</button></div>
+</header>
+<main class="kit-main">
+<section id="menu" class="kit-card">
+<h2>The vowels have been stolen</h2>
+<p>Ten vaults. Each word is missing its A, E, I, O and U. Crack them all before the clock runs out.</p>
+<div class="kit-row"><button class="kit-btn primary" id="play-daily" type="button">Daily vaults</button><button class="kit-btn" id="play-free" type="button">Random vaults</button></div>
+<p id="menu-note" class="vv-note"></p>
+</section>
+<section id="game" hidden>
+<div class="kit-stats">
+<div class="kit-stat"><b id="score">0</b><span>Score</span></div>
+<div class="kit-stat"><b id="time">90</b><span>Seconds</span></div>
+<div class="kit-stat"><b id="combo">x1</b><span>Combo</span></div>
+</div>
+<div class="vv-door-wrap"><svg id="door" viewBox="-110 -110 220 220" class="vv-door" aria-hidden="true"></svg><div class="vv-count" id="count" aria-live="polite">Vault 1 of 10</div></div>
+<div class="vv-word" id="word" aria-live="polite"></div>
+<form id="f" class="vv-form" autocomplete="off">
+<input id="inp" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="12" aria-label="Type the full word, or just the missing vowels" placeholder="Type the word or the vowels">
+<button class="kit-btn primary" type="submit">Crack</button>
+</form>
+<div class="kit-row"><button class="kit-btn" id="hint" type="button">Hint (-30)</button><button class="kit-btn" id="skip" type="button">Skip vault</button></div>
+<p class="vv-msg" id="msg" aria-live="polite"></p>
+</section>
+<p class="kit-prov">Vault door is procedural SVG. Words come from a WordNet-based common-word list.</p>
+</main>
+<template id="help"><h2>How to play Vowel Vault</h2><ul><li>Each vault shows a word with A, E, I, O and U removed. Y stays.</li><li>Type the whole word, or only the missing vowels in order, then press Enter.</li><li>Any real word that fits the consonants counts.</li><li>Correct answers add time. A hint costs 30 points. Wrong answers cost 1 second.</li></ul></template>
+</body>
+</html>

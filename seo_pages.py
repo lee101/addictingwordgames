@@ -7,6 +7,7 @@ import re
 import webapp2
 
 from game_meta import SITE, SELF_HOSTED, BY_PATH, SIBLINGS
+from game_content import CONTENT
 from th_events import add_th
 import blog_pages
 
@@ -42,6 +43,19 @@ def head_tags(m):
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
         'publisher': {'@type': 'Organization', 'name': 'Addicting Word Games', 'url': SITE},
     }
+    crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Addicting Word Games', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': m['title'], 'item': url}]}
+    extra = ''
+    c = CONTENT.get(m['slug'])
+    if c:
+        ld['genre'] = c['genre']
+        howto = {'@context': 'https://schema.org', '@type': 'HowTo', 'name': f"How to play {m['title']}",
+                 'step': [{'@type': 'HowToStep', 'position': i + 1, 'text': t} for i, t in enumerate(c['howto'])]}
+        faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in c['faq']]}
+        extra = (f'<script type="application/ld+json">{json.dumps(howto)}</script>'
+                 f'<script type="application/ld+json">{json.dumps(faq)}</script>')
     return (
         f'<link rel="canonical" href="{url}">'
         f'<meta property="og:type" content="website"><meta property="og:site_name" content="Addicting Word Games">'
@@ -52,6 +66,7 @@ def head_tags(m):
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
         f'<meta name="twitter:description" content="{esc(m["tagline"])}"><meta name="twitter:image" content="{img}">'
         f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+        f'<script type="application/ld+json">{json.dumps(crumb)}</script>' + extra
     ), title
 
 
@@ -72,11 +87,38 @@ BAR_CSS = (
 )
 
 
+GUIDE_CSS = (
+    '<style>.awg-guide{clear:both;box-sizing:border-box;max-width:960px;margin:32px auto 0;padding:20px 22px;'
+    'font:16px/1.55 Arial,Helvetica,sans-serif;color:#1f2937;background:#fff;border-radius:14px;'
+    'box-shadow:0 2px 10px rgba(0,0,0,.12);position:relative;z-index:1}'
+    '.awg-guide h2{font-size:20px;margin:0 0 8px;color:#111827}.awg-guide h3{font-size:16px;margin:14px 0 4px;color:#111827}'
+    '.awg-guide ol{margin:0 0 8px 20px;padding:0}.awg-guide p{margin:0 0 6px}.awg-guide a{color:#1e3a8a;font-weight:700}</style>'
+)
+
+
+def guide(m):
+    c = CONTENT.get(m['slug'])
+    if not c:
+        return ''
+    rel = [SELF_HOSTED[s] for s in c['related'] if s in SELF_HOSTED]
+    return (
+        GUIDE_CSS + f'<section class="awg-guide" aria-label="How to play {esc(m["title"])}">'
+        f'<h2>How to play {esc(m["title"])}</h2><ol>' + ''.join(f'<li>{esc(t)}</li>' for t in c['howto']) + '</ol>'
+        '<h2>Frequently asked questions</h2>'
+        + ''.join(f'<h3>{esc(q)}</h3><p>{esc(a)}</p>' for q, a in c['faq'])
+        + '<h2>Try these next</h2><p>' + ' &middot; '.join(f'<a href="{g["path"]}">{esc(g["title"])}</a>' for g in rel)
+        + ' &middot; <a href="/blog/daily-word-puzzle-habits">Daily puzzle habits</a></p></section>'
+        '<script>(function(){var b=document.currentScript.previousElementSibling,d=getComputedStyle(document.body).display;'
+        'if(/flex|grid/.test(d)){document.documentElement.appendChild(b);}})();</script>'
+    )
+
+
 def share_bar(m):
     url = SITE + m['path']
     t = f"Play {m['title']} free on Addicting Word Games"
     q = lambda s: re.sub(r'[^A-Za-z0-9_.~-]', lambda c: '%%%02X' % ord(c.group()), s)
-    more = [g for g in SELF_HOSTED.values() if g['slug'] != m['slug']][:6]
+    rel = CONTENT.get(m['slug'], {}).get('related', [])
+    more = sorted((g for g in SELF_HOSTED.values() if g['slug'] != m['slug']), key=lambda g: g['slug'] not in rel)[:6]
     return (
         BAR_CSS + '<section class="awg-bar" aria-label="Share and more games">'
         f'<h2>Enjoying {esc(m["title"])}? Share it</h2><div class="awg-share" data-share>'
@@ -107,7 +149,18 @@ def enhance(body, m):
     body = re.sub(r'(</head>)', tags + r'\1', body, count=1, flags=re.I)
     d = f'/static/{m["slug"]}/'
     body = body.replace('href="style.css"', f'href="{d}style.css"').replace('src="script.js"', f'src="{d}script.js"')
-    return re.sub(r'(</body>)', lambda x: share_bar(m) + x.group(1), body, count=1, flags=re.I)
+    return re.sub(r'(</body>)', lambda x: guide(m) + share_bar(m) + x.group(1), body, count=1, flags=re.I)
+
+
+def llms_body():
+    lines = ['# Addicting Word Games', '',
+             '> Free online word games in your browser: Wordle, word search, typing games, crosswords, word puzzles and more. No download or account needed.',
+             '', '## Games']
+    lines += [f'- [{m["title"]}]({SITE}{m["path"]}): {m["tagline"]}' for m in SELF_HOSTED.values()]
+    lines += ['', '## Guides', f'- [Blog]({SITE}/blog): puzzle, vocabulary and typing tips', '', '## More free games']
+    lines += [f'- [{n}]({u}): {d}' for n, u, d in SIBLINGS]
+    lines += ['', '## Sitemap', f'- {SITE}/sitemap.xml', '']
+    return '\n'.join(lines).encode('utf-8')
 
 
 def wrap(app):
@@ -115,6 +168,17 @@ def wrap(app):
         if environ.get('REQUEST_METHOD') != 'GET':
             return app(environ, start_response)
         pth = environ.get('PATH_INFO', '')
+        if pth == '/llms.txt':
+            raw = llms_body()
+            start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
+            return [raw]
+        if pth == '/ads.txt':
+            ads_path = os.path.join(STATIC_ROOT, 'ads.txt')
+            if os.path.isfile(ads_path):
+                with open(ads_path, 'rb') as f:
+                    raw = f.read()
+                start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
+                return [raw]
         blog = blog_pages.lookup(pth)
         if blog is not None:
             raw = blog.encode('utf-8')
@@ -131,7 +195,8 @@ def wrap(app):
         status, headers = captured['s'], captured['h']
         ctype = next((v for k, v in headers if k.lower() == 'content-type'), '')
         if pth == '/sitemap.xml' and status.startswith('200'):
-            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', blog_pages.sitemap_extra() + '</urlset>').encode('utf-8')
+            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', blog_pages.sitemap_extra() + '</urlset>')
+            sx = re.sub(r'<url>(?:(?!</url>)(?!<lastmod>)[\s\S])*?</url>', lambda x: x.group(0).replace('</loc>', '</loc><lastmod>2026-11-10</lastmod>', 1), sx).encode('utf-8')
             headers = [(k, v) for k, v in headers if k.lower() != 'content-length'] + [('Content-Length', str(len(sx)))]
             start_response(status, headers)
             return [sx]
@@ -155,6 +220,10 @@ def wrap(app):
         raw = add_th(body).encode('utf-8')
         headers = [(k, v) for k, v in headers if k.lower() != 'content-length']
         headers.append(('Content-Length', str(len(raw))))
+        names = {k.lower(): v for k, v in headers}
+        if status.startswith('200') and 'set-cookie' not in names and names.get('cache-control', 'no-cache') in ('no-cache', 'no-store'):
+            headers = [(k, v) for k, v in headers if k.lower() != 'cache-control']
+            headers.append(('Cache-Control', 'public, max-age=60, s-maxage=600, stale-while-revalidate=86400, stale-if-error=86400'))
         start_response(status, headers)
         return [raw]
     return middleware

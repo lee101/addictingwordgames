@@ -13,7 +13,10 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import List, Optional, Sequence, Tuple
 
-from models import FlashGame, client as ndb_client
+try:
+    from models import FlashGame, client as ndb_client
+except (ImportError, TypeError):
+    from models_stub import FlashGame, client as ndb_client
 
 
 def is_flash_storage_path(storage_path: Optional[str]) -> bool:
