@@ -129,12 +129,12 @@ class TestE2EGames:
     def test_wordle_has_game_elements(self):
         status, body = fetch('/wordle')
         assert status == 200
-        assert 'game-audio.js' in body
-        assert 'GameAudio' in body
-        assert 'board' in body
-        assert 'keyboard' in body
-        assert 'Attempts' in body
-        assert 'Streak' in body
+        assert 'awg-kit/kit.js' in body
+        assert '/static/wordle/script.js' in body
+        assert 'id="board"' in body
+        assert 'id="keyboard"' in body
+        assert 'id="tab-daily"' in body
+        assert 'FAQPage' in body and 'How to play Infinite Wordle' in body
 
     # Word Phzzle tests
     def test_word_phzzle_loads(self):
@@ -286,7 +286,6 @@ class TestE2EGames:
         games = [
             '/typing-tower-defense',
             '/typing-game',
-            '/wordle',
             '/word-phzzle',
             '/word-jumble',
             '/word-search',

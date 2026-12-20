@@ -1,0 +1,5 @@
+{
+  "name": "awg-visualbench",
+  "private": true,
+  "devDependencies": { "playwright": "1.56.1" }
+}

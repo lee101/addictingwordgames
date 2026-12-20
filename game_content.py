@@ -1,4 +1,16 @@
 CONTENT = {
+    'wordle': dict(
+        genre='Word guessing puzzle', related=['cipher-break', 'lifeline-hangman', 'word-detective', 'grid-blitz'],
+        howto=['Type any 5-letter word and press Enter to make a guess.',
+               'Green tiles are the right letter in the right spot. Yellow tiles are in the word but in a different spot. Grey letters are not in the word.',
+               'Use the clues to narrow it down and find the hidden word within 6 guesses.',
+               'Play the Daily word once a day to build a daily streak, the same puzzle for everyone.',
+               'Switch to Unlimited to keep playing new words back to back and grow your win streak.'],
+        faq=[('Is Infinite Wordle free and unlimited?', 'Yes. Unlimited mode gives you a new 5-letter word every time you finish, with no daily limit, no account and no download.'),
+             ('Is there a daily Wordle too?', 'Yes. The Daily tab has one numbered puzzle per day that is the same for everyone, with a countdown to the next word and a daily streak.'),
+             ('What is hard mode?', 'In hard mode every green letter must stay in place and every yellow letter must be used in your next guesses.'),
+             ('Can I share my result without spoilers?', 'Yes. Share copies an emoji grid of your guesses that shows the colours but not the letters.'),
+             ('Is there a colour blind mode?', 'Yes. Turn on high contrast colours in settings to use orange and blue instead of green and yellow.')]),
     'grid-blitz': dict(
         genre='Word search puzzle', related=['word-search', 'word-ring', 'gravity-words', 'vowel-vault'],
         howto=['Choose the Daily grid or Free play and pick a 4 x 4 or 5 x 5 board.',

@@ -499,9 +499,10 @@ class TermsHandler(BaseHandler):
         self.render('/templates/terms.jinja2')
 
 
-class InfiniteWordleHandler(BaseHandler):
+class InfiniteWordleHandler(webapp2.RequestHandler):
     def get(self):
-        self.render('/templates/infinite_wordle.jinja2')
+        template = JINJA_ENVIRONMENT.get_template("/static/wordle/index.html")
+        self.response.write(template.render())
 
 
 class TypingGameHandler(BaseHandler):

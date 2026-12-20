@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infinite Wordle</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="preload" href="/static/wordle/answers.txt?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/static/awg-kit/kit.css">
+<link rel="stylesheet" href="/static/awg-kit/kit-snd.css">
+<link rel="stylesheet" href="/static/wordle/style.css?v=1">
+<script defer src="/static/awg-kit/kit.js"></script>
+<script defer src="/static/wordle/script.js?v=1"></script>
+</head>
+<body class="awg-game wd">
+<header class="kit-top">
+<a class="kit-home" href="/" aria-label="Addicting Word Games home">&larr;<span> All games</span></a>
+<h1><span class="wd-inf">Infinite </span>Wordle</h1>
+<div class="kit-tools"><button class="kit-ibtn" type="button" data-kit-help aria-label="How to play">?</button><button class="kit-ibtn" type="button" id="stats-btn" aria-label="Statistics">&#9733;</button><button class="kit-ibtn" type="button" id="settings-btn" aria-label="Settings">&#9881;</button></div>
+</header>
+<main class="wd-app" id="app">
+<div class="wd-tabs" role="tablist" aria-label="Game mode">
+<button type="button" role="tab" class="wd-tab" id="tab-daily" data-mode="daily" aria-selected="true">Daily <b id="daily-no"></b><i id="daily-dot" class="wd-dot" hidden></i></button>
+<button type="button" role="tab" class="wd-tab" id="tab-free" data-mode="free" aria-selected="false">Unlimited</button>
+<span class="wd-streak" id="streak-chip" title="Current streak">&#128293; <b id="streak">0</b></span>
+</div>
+<p class="wd-hint" id="hint" hidden>Type any 5-letter word, then <b>Enter</b>.<span class="wd-legend"> <span class="wd-key g">G</span> right spot <span class="wd-key y">Y</span> wrong spot <span class="wd-key x">X</span> not in word</span></p>
+<div class="wd-board-wrap"><div class="wd-board" id="board" role="grid" aria-label="Guesses"></div></div>
+<div class="wd-after" id="after" hidden>
+<p class="wd-result" id="result" aria-live="polite"></p>
+<div class="kit-row wd-after-row"><button class="kit-btn primary" id="next-btn" type="button">Next word</button><button class="kit-btn" id="share-btn" type="button">Share</button></div>
+</div>
+<div class="wd-kb" id="keyboard" aria-label="Keyboard"></div>
+<p class="wd-sr kit-sr" id="live" aria-live="assertive"></p>
+</main>
+<template id="help"><h2>How to play Wordle</h2>
+<p>Guess the hidden 5-letter word in 6 tries. After each guess the tiles change colour:</p>
+<div class="wd-ex"><span class="wd-t g">C</span><span class="wd-t">R</span><span class="wd-t">A</span><span class="wd-t">N</span><span class="wd-t">E</span></div>
+<p><b>C</b> is in the word and in the right spot.</p>
+<div class="wd-ex"><span class="wd-t">P</span><span class="wd-t y">I</span><span class="wd-t">L</span><span class="wd-t">O</span><span class="wd-t">T</span></div>
+<p><b>I</b> is in the word but in a different spot.</p>
+<div class="wd-ex"><span class="wd-t">V</span><span class="wd-t">A</span><span class="wd-t">G</span><span class="wd-t x">U</span><span class="wd-t">E</span></div>
+<p><b>U</b> is not in the word at all.</p>
+<ul><li><b>Daily</b>: one puzzle a day, the same for everyone. Win to keep your streak.</li><li><b>Unlimited</b>: play as many words as you like and build a win streak.</li><li>Turn on Hard mode in settings to force yourself to use every hint.</li></ul></template>
+</body>
+</html>
