@@ -163,7 +163,7 @@
     let spawned=0, perWave=5, spawnTimer=0, waveDelay=0;
     let target=null, typed='';
     let placing=null, mouseX=0, mouseY=0, hoveredTower=null;
-    let gameOver=false, lastTime=0;
+    let gameOver=false, lastTime=0, ready=new URLSearchParams(location.search).get("test") === "true";
 
     const testMode = new URLSearchParams(window.location.search).get('test') === 'true';
     let testTimer = 0, testWaveTarget = 3, testPassed = false;
@@ -392,7 +392,7 @@
         ctx.fillStyle = '#1a1a2e'; ctx.fillRect(0, 0, W, H);
         drawPath();
 
-        if(!gameOver) {
+        if(!gameOver && ready) {
             if(waveDelay > 0) waveDelay -= dt;
             else {
                 spawnTimer -= dt;
@@ -429,6 +429,14 @@
         enemies.forEach(drawEnemy);
         drawProjectiles(); drawParticles(); drawPlacing();
         if(gameOver) drawGameOver();
+        else if(!ready) {
+            ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, W, H);
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#f6e05e'; ctx.font = `bold ${Math.round(Math.min(34*TS, 46))}px sans-serif`;
+            ctx.fillText('Type a letter or tap to start', W/2, H/2 - 18*TS);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = `${Math.round(Math.min(16*TS, 28))}px sans-serif`;
+            ctx.fillText('Type each enemy word to destroy it', W/2, H/2 + 22*TS);
+        }
         ctx.restore();
         updateHUD();
         requestAnimationFrame(loop);
@@ -449,6 +457,7 @@
 
     document.addEventListener('keydown', e => {
         if(gameOver) { if(e.code === 'Space') reset(); return; }
+        if(!ready) { ready = true; lastTime = performance.now(); }
         thGame('game_started');
         if(e.key === 'Escape') { placing = null; document.querySelectorAll('.tower-btn').forEach(b=>b.classList.remove('selected')); return; }
         const key = e.key.toUpperCase();
@@ -480,6 +489,7 @@
     });
 
     canvas.addEventListener('click', () => {
+        if(!ready) { ready = true; return; }
         if(hoveredTower && !placing) {
             const t = hoveredTower, lvl = t.level || 1, cost = Math.floor(t.baseType.cost * lvl * 0.8);
             if(gold >= cost && lvl < 5) { gold -= cost; t.level = lvl + 1; audio.build(); particles_add(t.x, t.y, t.baseType.color, 10); }
