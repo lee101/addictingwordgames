@@ -9,3 +9,4 @@
 .kit-snd-pop button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;border:1px solid var(--card-br);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;min-height:36px}
 .kit-snd-pop button[aria-pressed=true]{background:#fbbf24;color:#1f2937}
 .kit-song{display:block;font-size:12px;color:#94a3b8;margin-top:6px;min-height:16px}
+@media (max-width:700px){.fullscreen-btn{display:none!important}}

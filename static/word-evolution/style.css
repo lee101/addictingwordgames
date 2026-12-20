@@ -194,7 +194,7 @@ body.light .step-word .letter-box {
     margin: 20px 0;
 }
 
-input {
+input { min-width: 0;
     flex: 1;
     padding: 14px;
     background: rgba(0, 0, 0, 0.3);
@@ -620,4 +620,10 @@ body.light .song-name {
         left: 10px;
         text-align: center;
     }
+}
+
+@media (max-width: 360px) {
+    .input-area { gap: 6px; }
+    #word-input { padding: 12px 8px; letter-spacing: 1px; }
+    #submit-btn { padding: 12px 14px; }
 }

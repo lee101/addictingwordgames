@@ -4,10 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Word Phzzle - Addicting Word Games</title>
-    <script defer src="https://addictingwordgamesstatic.addictingwordgames.com/static/js/game-audio.js"></script>
-    <link rel="stylesheet" href="https://addictingwordgamesstatic.addictingwordgames.com/static/word-phzzle/style.css">
+    <script defer src="/static/js/game-audio.js"></script>
+    <link rel="stylesheet" href="/static/word-phzzle/style.css">
+    <link rel="stylesheet" href="/static/awg-kit/kit-snd.css?v=2">
+    <script defer src="/static/awg-kit/kit.js"></script>
+    <script defer src="/static/awg-kit/legacy.js" data-tracks="calm,lofi,focus"></script>
 </head>
 <body>
+    <a class="awg-back" href="/" style="position:absolute;top:10px;left:12px;z-index:5;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.85);color:#fff;text-decoration:none;font:700 14px system-ui,sans-serif">&larr; All games</a>
     <div class="game-container">
         <h1>Word Phzzle</h1>
         <p class="subtitle">Rearrange the letters to discover the hidden word!</p>
@@ -64,6 +68,6 @@
         <div class="volume-row"><label for="music-vol">Music</label><input type="range" id="music-vol" min="0" max="100" value="50"></div>
     </div>
 
-    <script defer src="https://addictingwordgamesstatic.addictingwordgames.com/static/word-phzzle/script.js?v=3"></script>
+    <script defer src="/static/word-phzzle/script.js?v=3"></script>
 </body>
 </html>

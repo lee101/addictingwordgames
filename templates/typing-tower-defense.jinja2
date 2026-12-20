@@ -83,7 +83,14 @@
         .instructions { color: #a0aec0; font-size: 0.8em; margin-top: 5px; }
         .boss-indicator { color: #f687b3; font-weight: bold; animation: pulse 1s infinite; }
         @keyframes pulse { 50% { opacity: 0.6; } }
+        #gameCanvas { width: 100%; max-width: 900px; height: auto; touch-action: manipulation; }
+        #hud { flex-wrap: wrap; gap: 6px; justify-content: center; }
+        @media (max-width: 600px) { #currentWord { font-size: 1.3em; min-height: 34px; margin: 6px 0; letter-spacing: 2px; } .tower-btn { padding: 8px 14px; } #towers { gap: 8px; } .game-container { padding: 8px; } h1 { font-size: 1.4em; margin: 4px 0; } .subtitle { margin-bottom: 6px; } #hud > div { padding: 6px 10px; font-size: 0.9em; } }
     </style>
+    <link rel="stylesheet" href="/static/awg-kit/kit-snd.css?v=2">
+    <script defer src="/static/awg-kit/kit.js"></script>
+    <script defer src="/static/awg-kit/touchkb.js?v=1" data-after="#currentWord" data-tap-restart="#gameCanvas"></script>
+    <script defer src="/static/awg-kit/legacy.js" data-tracks="tense,upbeat,night"></script>
 </head>
 <body>
 {{ macros.templates() }}
@@ -225,8 +232,12 @@
         return false;
     }
 
+    // canvas is scaled down on phones: grow labels so words stay readable (~11 css px)
+    let TS = 1;
+    function fitText() { const cw = canvas.getBoundingClientRect().width || W; TS = Math.min(2.2, Math.max(1, (W / cw) * 0.85)); }
+    fitText(); addEventListener('resize', fitText);
     function drawEnemy(e) {
-        const scale = e.size, w = (e.word.length * 11 + 16) * scale, h = 28 * scale;
+        const scale = e.size * TS, w = (e.word.length * 11 + 16) * scale, h = 28 * scale;
         ctx.fillStyle = e === target ? '#4a1942' : (e.isBoss ? '#3d1a1a' : '#1a1a2e');
         ctx.strokeStyle = e.isBoss ? '#f687b3' : (e.slowTimer > 0 ? '#63b3ed' : '#68d391');
         ctx.lineWidth = e.isBoss ? 3 : 2;
@@ -364,7 +375,7 @@
         ctx.fillStyle = '#fff'; ctx.font = '24px sans-serif';
         ctx.fillText(`Reached Wave ${wave}`, W/2, H/2 + 15);
         ctx.fillStyle = '#a0aec0'; ctx.font = '16px sans-serif';
-        ctx.fillText('Press SPACE to restart', W/2, H/2 + 55);
+        ctx.fillText('Press SPACE or tap to restart', W/2, H/2 + 55);
     }
 
     function loop(time) {
