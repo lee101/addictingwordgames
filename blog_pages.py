@@ -3,7 +3,12 @@ import re
 from html import escape as esc
 
 from blog_posts import POSTS, BY_SLUG
-from game_meta import SITE, SIBLINGS
+import os
+
+from game_meta import SITE
+
+with open(os.path.join(os.path.dirname(__file__), 'templates', 'shared', 'xpromo.html')) as _f:
+    XPROMO = _f.read()
 
 CSS = (
     '<style>body{margin:0;background:#f3f4f6;color:#1f2937;font:17px/1.65 Arial,Helvetica,sans-serif}'
@@ -16,13 +21,12 @@ CSS = (
     '.bl footer a{margin-right:12px}</style>'
 )
 NAV = (
-    '<nav aria-label="Main"><a href="/">Addicting Word Games</a><a href="/wordle">Wordle</a>'
+    '<nav aria-label="Main"><a href="/">Addicting Word Games</a><a href="/daily">Daily</a><a href="/wordle">Wordle</a>'
     '<a href="/typing-game">Typing</a><a href="/cross-word">Crossword</a><a href="/blog">Blog</a></nav>'
 )
 FOOT = (
     '<footer><a href="/">Home</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a>'
-    '<a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><br>More: '
-    + ' '.join(f'<a href="{u}" target="_blank" rel="noopener">{esc(n)}</a>' for n, u, d in SIBLINGS[:3]) + '</footer>'
+    '<a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a></footer>'
 )
 
 
@@ -35,7 +39,7 @@ def crumbs(title, path):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
-def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
+def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png', crumb=None):
     url = SITE + path
     img = SITE + og
     return (
@@ -49,8 +53,8 @@ def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
         f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
         f'<link rel="icon" href="/favicon.ico"><script type="application/ld+json">{json.dumps(ld)}</script>'
-        f'<script type="application/ld+json">{json.dumps(crumbs(title, path))}</script>{CSS}</head>'
-        f'<body><div class="bl">{NAV}{inner}{FOOT}</div></body></html>'
+        f'<script type="application/ld+json">{json.dumps(crumb or crumbs(title, path))}</script>{CSS}</head>'
+        f'<body><div class="bl">{NAV}{inner}{XPROMO}{FOOT}</div></body></html>'
     )
 
 
@@ -104,5 +108,5 @@ def sitemap_extra():
 
 
 def inject_links(body):
-    body = re.sub(r'(<a href="/flash-library"\s+class="site-nav__link">)', r'<a href="/blog" class="site-nav__link">Blog</a>\1', body, count=1)
+    body = re.sub(r'(<a href="/flash-library"\s+class="site-nav__link">)', r'<a href="/daily" class="site-nav__link">Daily</a><a href="/blog" class="site-nav__link">Blog</a>\1', body, count=1)
     return re.sub(r'(<div id="footer">\s*<p>)', r'\1<a href="/blog" title="Word game tips and guides">Blog</a> ', body, count=1)

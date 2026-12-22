@@ -18,7 +18,7 @@ SELF_HOSTED = {
     'typing-race': dict(new=True, title='Typing Race', short='Typing Race', path='/typing-race', colors=('#b91c1c', '#7f1d1d'),
                         tagline='Race the clock with real-time WPM and accuracy, plus difficulty and duration settings.'),
     'word-reactor': dict(title='Word Reactor', short='Word Reactor', path='/word-reactor', colors=('#047857', '#064e3b'),
-                         tagline='Chain words under pressure before the reactor overheats.'),
+                         tagline='Shift letter tiles to match the target word. Each tap moves a tile and its neighbors one letter on.'),
     'syllable-shuffle': dict(title='Syllable Shuffle', short='Syllable Shuffle', path='/syllable-shuffle', colors=('#0e7490', '#164e63'),
                              tagline='Words are broken into syllables and scrambled. Drag and drop to reassemble them correctly!'),
     'word-evolution': dict(title='Word Evolution', short='Word Evolution', path='/word-evolution', colors=('#15803d', '#14532d'),
@@ -48,10 +48,11 @@ for _slug, _m in SELF_HOSTED.items():
 
 BY_PATH = {m['path']: m for m in SELF_HOSTED.values()}
 
+# keep in step with scripts/xpromo.py SITES
 SIBLINGS = [
-    ('Word Smashing', 'https://wordsmashing.com', 'Slide letters, smash words'),
-    ('reWord Game', 'https://rewordgame.v5games.com', 'Swap words to make sense'),
-    ('Multiplication Master', 'https://multiplicationmaster.com', 'Fast-paced maths puzzles'),
-    ('Big Multiplayer Chess', 'https://bigmultiplayerchess.com', '6+ player online chess'),
-    ('V5 Games', 'https://v5games.com', 'More free browser games'),
+    ('Word Smashing', 'https://wordsmashing.com/daily', 'Daily board: chain letters into words'),
+    ('reWord Game', 'https://rewordgame.v5games.com/', 'Swap words until the sentence makes sense'),
+    ('Multiplication Master', 'https://multiplicationmaster.com/', 'Times tables game with a daily challenge'),
+    ('Big Multiplayer Chess', 'https://bigmultiplayerchess.com/', 'Online chess for 6+ players'),
+    ('V5 Games', 'https://v5games.com/', 'All our free browser games'),
 ]

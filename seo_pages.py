@@ -10,8 +10,11 @@ from game_meta import SITE, SELF_HOSTED, BY_PATH, SIBLINGS
 from game_content import CONTENT
 from th_events import add_th
 import blog_pages
+import daily_page
 
 STATIC_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), 'static'))
+with open(os.path.join(os.path.dirname(__file__), 'templates', 'shared', 'xpromo.html')) as _f:
+    XPROMO = _f.read()
 
 
 class SafeStaticHandler(webapp2.RequestHandler):
@@ -83,7 +86,7 @@ BAR_CSS = (
     '.awg-promo a{display:block;padding:10px;border-radius:10px;background:#f3f4f6;color:#1e3a8a;text-decoration:none;font-weight:700}'
     '.awg-promo a span{display:block;font-weight:400;font-size:13px;color:#374151}'
     '.awg-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}'
-    '.awg-more a{color:#1e3a8a;font-weight:700}</style>'
+    '.awg-more a{color:#1e3a8a;font-weight:700}.awg-bar .v5x{box-shadow:none;margin:16px 0 0;padding:0}</style>'
 )
 
 
@@ -131,12 +134,18 @@ def share_bar(m):
         f'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text={q(t + " " + url)}">WhatsApp</a></div>'
         '<h2>More word games</h2><div class="awg-more">'
         + ''.join(f'<a href="{g["path"]}">{esc(g["title"])}</a>' for g in more)
-        + '<a href="/">All games</a></div><h2>From our other sites</h2><div class="awg-promo">'
-        + ''.join(f'<a href="{u}" target="_blank" rel="noopener">{esc(n)}<span>{esc(d)}</span></a>' for n, u, d in SIBLINGS)
-        + '</div></section>'
+        + '<a href="/daily">Daily puzzles</a><a href="/">All games</a></div>' + XPROMO + '</section>'
         '<script>(function(){var b=document.currentScript.previousElementSibling,d=getComputedStyle(document.body).display;'
         'if(/flex|grid/.test(d)){document.documentElement.appendChild(b);}})();</script>'
     )
+
+
+def _versioned(x):
+    try:
+        v = int(os.path.getmtime(os.path.join(STATIC_ROOT, x.group(2)[len('/static/'):])))
+    except OSError:
+        return x.group(0)
+    return f'{x.group(1)}{x.group(2)}?v={v}{x.group(3)}'
 
 
 def enhance(body, m):
@@ -149,6 +158,7 @@ def enhance(body, m):
     body = re.sub(r'(</head>)', tags + r'\1', body, count=1, flags=re.I)
     d = f'/static/{m["slug"]}/'
     body = body.replace('href="style.css"', f'href="{d}style.css"').replace('src="script.js"', f'src="{d}script.js"')
+    body = re.sub(r'((?:src|href)=")(/static/[\w./-]+\.(?:js|css))(")', _versioned, body)
     return re.sub(r'(</body>)', lambda x: guide(m) + share_bar(m) + x.group(1), body, count=1, flags=re.I)
 
 
@@ -157,6 +167,7 @@ def llms_body():
              '> Free online word games in your browser: Wordle, word search, typing games, crosswords, word puzzles and more. No download or account needed.',
              '', '## Games']
     lines += [f'- [{m["title"]}]({SITE}{m["path"]}): {m["tagline"]}' for m in SELF_HOSTED.values()]
+    lines += ['', '## Daily', f'- [Daily word puzzles]({SITE}/daily): today\'s Wordle, Grid Blitz, Cipher Break, Lifeline Hangman and Vowel Vault with streaks and a spoiler-free share card']
     lines += ['', '## Guides', f'- [Blog]({SITE}/blog): puzzle, vocabulary and typing tips', '', '## More free games']
     lines += [f'- [{n}]({u}): {d}' for n, u, d in SIBLINGS]
     lines += ['', '## Sitemap', f'- {SITE}/sitemap.xml', '']
@@ -179,7 +190,7 @@ def wrap(app):
                     raw = f.read()
                 start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
                 return [raw]
-        blog = blog_pages.lookup(pth)
+        blog = daily_page.render() if (pth.rstrip('/') or '/') == daily_page.PATH else blog_pages.lookup(pth)
         if blog is not None:
             raw = blog.encode('utf-8')
             start_response('200 OK', [('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=300')])
@@ -195,7 +206,7 @@ def wrap(app):
         status, headers = captured['s'], captured['h']
         ctype = next((v for k, v in headers if k.lower() == 'content-type'), '')
         if pth == '/sitemap.xml' and status.startswith('200'):
-            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', blog_pages.sitemap_extra() + '</urlset>')
+            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', daily_page.sitemap_extra() + blog_pages.sitemap_extra() + '</urlset>')
             sx = re.sub(r'<url>(?:(?!</url>)(?!<lastmod>)[\s\S])*?</url>', lambda x: x.group(0).replace('</loc>', '</loc><lastmod>2026-11-10</lastmod>', 1), sx).encode('utf-8')
             headers = [(k, v) for k, v in headers if k.lower() != 'content-length'] + [('Content-Length', str(len(sx)))]
             start_response(status, headers)

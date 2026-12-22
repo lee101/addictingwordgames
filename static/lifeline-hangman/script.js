@@ -65,7 +65,7 @@ function end(win){S.over=true;S.lose=!win;
     $('balloon').style.transform='translateY(-30px)'}
   else{st.run=0;st.losses++;AWG.sfx('lose');AWG.sting('defeat');$('balloon').style.transform='translateY(88px)';$('boom').setAttribute('opacity',1)}
   save();updateAll();
-  var dd=null;if(S.mode==='daily'){var d=AWG.daily('lifeline-hangman');if(!d.done())dd=d.record(win?pts:0,{word:S.word,win:win})}
+  var dd=null;if(S.mode==='daily'){var d=AWG.daily('lifeline-hangman');if(!d.done())dd=d.record(win?pts:0,{word:S.word,win:win,lives:S.lives,len:S.word.length})}
   var label='Lifeline Hangman '+(S.mode==='daily'?'Daily '+AWG.dayKey():'run')+'\n'+(win?'Saved the balloon with '+S.lives+' sandbags left':'The balloon landed')+', '+S.word.length+' letters';
   setTimeout(function(){var d=AWG.dialog('<h2>'+(win?'Balloon saved':'Balloon landed')+'</h2><div class="lh-big">'+S.word.toUpperCase()+'</div><p>'+(win?'+'+earned+' coins, '+pts+' points. Run: '+st.run+'.':'The word was '+S.word.toUpperCase()+'. Your run resets.')+(dd?' Daily streak: '+dd.streak+'.':'')+'</p><div class="kit-row"><button class="kit-btn primary" id="nx" type="button">'+(S.mode==='daily'?'Play endless':'Next word')+'</button><button class="kit-btn" id="sh" type="button">Share result</button></div>');
     d.querySelector('#nx').onclick=function(){d.close();start('run')};d.querySelector('#sh').onclick=function(){AWG.share(label)}},win?1100:1300)}

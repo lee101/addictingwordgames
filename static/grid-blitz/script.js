@@ -116,7 +116,7 @@ function finish(){
   var total=S.sol.size,missed=Array.from(S.sol.keys()).filter(function(w){return S.found.indexOf(w)<0}).sort(function(a,b){return b.length-a.length||a<b?-1:1}).slice(0,10);
   var good=S.score>=(S.n===4?40:70);
   AWG.sting(good?'victory':'defeat');if(good)AWG.confetti(100);
-  var label='Grid Blitz '+(S.daily?'Daily '+S.key:S.n+'x'+S.n)+'\n'+S.score+' pts, '+S.found.length+'/'+total+' words'+(S.longest?', longest '+S.longest.toUpperCase():'');
+  var label='Grid Blitz '+(S.daily?'Daily '+S.key:S.n+'x'+S.n)+'\n'+S.score+' pts, '+S.found.length+'/'+total+' words'+(S.longest?(S.daily?', longest '+S.longest.length+' letters':', longest '+S.longest.toUpperCase()):'');
   var d=AWG.dialog('<h2>Time is up</h2><div class="gb-big">'+S.score+' pts</div><p>'+S.found.length+' of '+total+' possible words.'+(r.isNew?' <b>New best!</b>':' Best: '+r.best+'.')+(dd?' Daily streak: '+dd.streak+'.':'')+'</p>'
     +'<p>You found:</p><div class="gb-res-list">'+S.found.map(function(w){return'<span>'+w+'</span>'}).join('')+'</div>'
     +'<p>Words you missed:</p><div class="gb-res-list">'+missed.map(function(w){return'<span class="miss">'+w+'</span>'}).join('')+'</div>'

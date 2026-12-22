@@ -86,7 +86,7 @@ function win(){S.over=true;clearInterval(timer);var t=Math.floor((Date.now()-(S.
   var score=Math.max(0,1000-t*2),stars=t<90?3:t<180?2:1;
   $('quote').classList.add('won');document.querySelectorAll('.cb-cell').forEach(function(b,i){b.firstChild.style.animationDelay=(i*25)+'ms'});
   var r=AWG.best('cipher-break',S.daily?'daily':'free',t,false);var dd=null;
-  if(S.daily){var d=AWG.daily('cipher-break');if(!d.done())dd=d.record(score,{time:t})}
+  if(S.daily){var d=AWG.daily('cipher-break');if(!d.done())dd=d.record(score,{time:t,stars:stars})}
   AWG.sting('victory');AWG.confetti(110);
   var stars_s=new Array(stars+1).join('★')+new Array(4-stars).join('☆');
   var label='Cipher Break '+(S.daily?'Daily '+S.key:'fresh')+'\n'+stars_s+' '+fmt(t)+' ('+S.reveals+' reveals, '+S.checks+' checks)';

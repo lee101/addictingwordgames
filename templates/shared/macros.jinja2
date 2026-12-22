@@ -25,12 +25,12 @@
 {% macro showwordsmashing() -%}
     <div class="game game-featured mdl-shadow--4dp">
         <a class="game-link" href="/play-game/wordsmashing"
-           title="Word Smashing Puzzle" target="_blank"><img
+           title="Word Smashing Puzzle" target="_blank" rel="noopener noreferrer"><img
                 src="{{ static_url }}/img/word-smashing-logo.webp" loading="lazy" decoding="async"
                 alt="Word Smashing, Addicting Word Puzzle Game" width="250"
                 height="184"/></a>
         <a href="/play-game/wordsmashing" title="Play Word Smashing!"
-           target="_blank">Word Smashing!</a>
+           target="_blank" rel="noopener noreferrer">Word Smashing!</a>
 
         <p class="small-description-text">Additively Fun Free Word Puzzle! Slide
             Letters Around Making Words! Making
@@ -41,12 +41,12 @@
 {% macro shownetwrck() -%}
     <div class="game game-featured mdl-shadow--4dp">
         <a class="game-link" href="https://netwrck.com"
-           title="Netwrck AI Chat" target="_blank"><img
+           title="Netwrck AI Chat" target="_blank" rel="noopener noreferrer"><img
                 src="{{ static_url }}/img/netwrck-logo-colord256.webp" loading="lazy" decoding="async"
                 alt="Netwrck AI Chat" width="250"
                 height="250"/></a>
         <a href="https://netwrck.com" title="Play Netwrck!"
-           target="_blank">Netwrck AI Chat!</a>
+           target="_blank" rel="noopener noreferrer">Netwrck AI Chat!</a>
 
         <p class="small-description-text">AI Chat - Play Text Adventures and role play with endless AI Characters created by the community</p>
     </div>
@@ -55,12 +55,12 @@
 {% macro showrewordgame() -%}
     <div class="game game-featured mdl-shadow--4dp">
         <a class="game-link" href="/play-game/reword-game"
-           title="reWord Game Word Puzzle" target="_blank"><img
+           title="reWord Game Word Puzzle" target="_blank" rel="noopener noreferrer"><img
                 src="{{ static_url }}/img/reword-game-logo256.webp" loading="lazy" decoding="async"
                 alt="reWord Game, Word Swapping Puzzle Game" width="256"
                 height="256"/></a>
         <a href="/play-game/reword-game" title="Play reWord Game!"
-           target="_blank">reWord Game!</a>
+           target="_blank" rel="noopener noreferrer">reWord Game!</a>
 
         <p class="small-description-text">Swap Words to Make Sense of
             Strangeness in this new word puzzle game! Play
@@ -559,7 +559,7 @@
             <a class="awg-btn" href="#games">Browse all games</a>
         </div>
         <div class="awg-daily" aria-label="Today's daily puzzles">
-            <h2>Today's daily puzzles</h2>
+            <h2>Today's daily puzzles <a class="awg-daily__all" href="/daily" style="margin-left:8px;color:#fde68a;text-transform:none;letter-spacing:0;text-decoration:underline">Streaks &amp; share &rarr;</a></h2>
             <div class="awg-daily__row">
                 <a href="/wordle" data-daily="wordle">Wordle<span></span></a>
                 <a href="/grid-blitz" data-daily="grid-blitz">Grid Blitz<span></span></a>
@@ -603,11 +603,8 @@
 {%- endmacro %}
 
 {% macro siblings() -%}
-    <section class="awg-siblings" aria-label="More from our studio">
-        <h2>More free games from our studio</h2>
-        <div class="awg-siblings__grid">
-            {% for n, u, d in awgutils.SIBLINGS %}<a href="{{ u }}" target="_blank" rel="noopener">{{ n }}<span>{{ d }}</span></a>{% endfor %}
-        </div>
+    {% include "/templates/shared/xpromo.html" %}
+    <section class="awg-siblings" aria-label="Share Addicting Word Games">
         <div class="awg-home-share" data-share>
             <button type="button" onclick="(function(b){var d={title:'Addicting Word Games',text:'Free word puzzles and typing games',url:'https://addictingwordgames.com/'};if(navigator.share){navigator.share(d).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(d.url);b.textContent='Link copied'}})(this)">Share this site</button>
             <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faddictingwordgames.com%2F" target="_blank" rel="noopener" style="background:#1b4db3">Facebook</a>
