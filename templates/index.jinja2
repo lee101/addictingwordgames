@@ -51,16 +51,18 @@
 <div id="pagebody">
     {{ macros.topbar() }}
 
-    {% if page == 1 %}{{ macros.hero() }}{% else %}
-    <section class="awg-hero awg-hero--slim"><h1>More Free Word Games - Page {{ page }}</h1><p><a class="awg-btn awg-btn--primary" href="/">Back to top games</a></p></section>
-    {% endif %}
-    {{ macros.showgames_page(games, page) }}
+    <main>
+        {% if page == 1 %}{{ macros.hero() }}{% else %}
+        <section class="awg-hero awg-hero--slim"><h1>More Free Word Games - Page {{ page }}</h1><p><a class="awg-btn awg-btn--primary" href="/">Back to top games</a></p></section>
+        {% endif %}
+        {{ macros.showgames_page(games, page) }}
 
-    <div class="clear">
-    </div>
-    <div>
-        {{ macros.pager(page, pages) }}
-    </div>
+        <div class="clear">
+        </div>
+        <div>
+            {{ macros.pager(page, pages) }}
+        </div>
+    </main>
 
     <div class="clear">
     </div>
