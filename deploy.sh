@@ -10,15 +10,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-echo -e "\n${YELLOW}Step 1: Running grunt build${NC}"
-if command -v grunt &> /dev/null; then
-    grunt nunjucks
-    echo -e "${GREEN}Grunt build complete${NC}"
-else
-    echo -e "${YELLOW}Grunt not found, skipping template compile${NC}"
-fi
-
-echo -e "\n${YELLOW}Step 2: Syncing static files to R2${NC}"
+echo -e "\n${YELLOW}Step 1: Syncing static files to R2${NC}"
 R2_ENDPOINT="https://f76d25b8b86cfa5638f43016510d8f77.r2.cloudflarestorage.com"
 
 # Pre-R2 secret & sensitive-file scan (gitleaks + redacted rules)
@@ -27,7 +19,7 @@ aws s3 sync ./static s3://addictingwordgamesstatic/static --endpoint-url "$R2_EN
 
 echo -e "${GREEN}Static files synced to R2${NC}"
 
-echo -e "\n${YELLOW}Step 3: Clearing Cloudflare cache${NC}"
+echo -e "\n${YELLOW}Step 2: Clearing Cloudflare cache${NC}"
 if [[ -f "../netwrck/clear_caches.py" && -n "$CLOUDFLARE_API_KEY" ]]; then
     python3 ../netwrck/clear_caches.py
     echo -e "${GREEN}Cache cleared${NC}"
