@@ -51,7 +51,7 @@ BY_PATH = {m['path']: m for m in SELF_HOSTED.values()}
 # keep in step with scripts/xpromo.py SITES
 SIBLINGS = [
     ('Word Smashing', 'https://wordsmashing.com/daily', 'Daily board: chain letters into words'),
-    ('reWord Game', 'https://rewordgame.v5games.com/?daily', 'Daily sentence: swap words into order'),
+    ('reWord Game', 'https://rewordgame.com/?daily', 'Daily sentence: swap words into order'),
     ('Multiplication Master', 'https://multiplicationmaster.com/', 'Times tables game with a daily challenge'),
     ('Big Multiplayer Chess', 'https://bigmultiplayerchess.com/', 'Online chess for 6+ players'),
     ('V5 Games', 'https://v5games.com/', 'All our free browser games'),

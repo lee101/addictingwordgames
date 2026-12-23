@@ -13,7 +13,7 @@ CODE = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SITES = [
     ('awg', 'Addicting Word Games', 'https://addictingwordgames.com/daily', 'Wordle and 4 more daily word puzzles'),
     ('wordsmashing', 'Word Smashing', 'https://wordsmashing.com/daily', 'Daily board: chain letters into words'),
-    ('rewordgame', 'reWord Game', 'https://rewordgame.v5games.com/?daily', 'Daily sentence: swap words into order'),
+    ('rewordgame', 'reWord Game', 'https://rewordgame.com/?daily', 'Daily sentence: swap words into order'),
     ('multiplicationmaster', 'Multiplication Master', 'https://multiplicationmaster.com/', 'Times tables game with a daily challenge'),
     ('bigmultiplayerchess', 'Big Multiplayer Chess', 'https://bigmultiplayerchess.com/', 'Online chess for 6+ players'),
     ('v5games', 'V5 Games', 'https://v5games.com/', 'All our free browser games'),
