@@ -183,6 +183,10 @@ def wrap(app):
             raw = llms_body()
             start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
             return [raw]
+        if pth == '/robots.txt':
+            raw = b'User-agent: *\nAllow: /\nSitemap: https://addictingwordgames.com/sitemap.xml\n'
+            start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
+            return [raw]
         if pth == '/ads.txt':
             ads_path = os.path.join(STATIC_ROOT, 'ads.txt')
             if os.path.isfile(ads_path):
