@@ -16,7 +16,7 @@ CSS = (
     '.bl footer a{margin-right:12px}</style>'
 )
 NAV = (
-    '<nav aria-label="Main"><a href="/">Addicting Word Games</a><a href="/wordle">Wordle</a>'
+    '<nav aria-label="Main"><a href="/">Addicting Word Games</a><a href="/daily">Daily</a><a href="/wordle">Wordle</a>'
     '<a href="/typing-game">Typing</a><a href="/cross-word">Crossword</a><a href="/blog">Blog</a></nav>'
 )
 FOOT = (
@@ -35,7 +35,7 @@ def crumbs(title, path):
         {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
 
 
-def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
+def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png', crumb=None):
     url = SITE + path
     img = SITE + og
     return (
@@ -49,7 +49,7 @@ def page(title, desc, path, ld, inner, og='/static/img/og/wordle.png'):
         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">'
         f'<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">'
         f'<link rel="icon" href="/favicon.ico"><script type="application/ld+json">{json.dumps(ld)}</script>'
-        f'<script type="application/ld+json">{json.dumps(crumbs(title, path))}</script>{CSS}</head>'
+        f'<script type="application/ld+json">{json.dumps(crumb or crumbs(title, path))}</script>{CSS}</head>'
         f'<body><div class="bl">{NAV}{inner}{FOOT}</div></body></html>'
     )
 

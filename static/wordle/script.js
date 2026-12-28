@@ -10,7 +10,8 @@ var testMode = params.get('test') === 'true';
 
 var ANSWERS = null, ALLOWED = null;
 var settings = Object.assign({ hard: false, cb: false }, AWG.get('wordle:settings', {}));
-var mode = AWG.get('wordle:mode', 'daily');
+var dailyLink = params.get('mode') === 'daily';
+var mode = dailyLink ? 'daily' : AWG.get('wordle:mode', 'daily');
 var G = null;           // current game: {secret, guesses:[], marks:[], cur:'', over, won}
 var busy = false;       // true while a row is revealing
 var started = false;
@@ -58,7 +59,15 @@ function persist() {
 }
 
 function newGame(m, fresh) {
-  mode = m; AWG.set('wordle:mode', m);
+  if (m === 'free' && params.get('mode') === 'daily') {
+    var url = new URL(location.href);
+    url.searchParams.delete('mode', 'daily');
+    history.replaceState(history.state, '', url.href);
+    params = url.searchParams;
+  }
+  mode = m;
+  if (!dailyLink) AWG.set('wordle:mode', m);
+  dailyLink = false;
   var saved;
   if (m === 'daily') {
     var d = today();

@@ -10,6 +10,7 @@ from game_meta import SITE, SELF_HOSTED, BY_PATH, SIBLINGS
 from game_content import CONTENT
 from th_events import add_th
 import blog_pages
+import daily_page
 
 STATIC_ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), 'static'))
 
@@ -179,7 +180,7 @@ def wrap(app):
                     raw = f.read()
                 start_response('200 OK', [('Content-Type', 'text/plain; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=3600')])
                 return [raw]
-        blog = blog_pages.lookup(pth)
+        blog = daily_page.render() if pth.rstrip('/') == daily_page.PATH else blog_pages.lookup(pth)
         if blog is not None:
             raw = blog.encode('utf-8')
             start_response('200 OK', [('Content-Type', 'text/html; charset=utf-8'), ('Content-Length', str(len(raw))), ('Cache-Control', 'public, max-age=300')])
@@ -195,7 +196,7 @@ def wrap(app):
         status, headers = captured['s'], captured['h']
         ctype = next((v for k, v in headers if k.lower() == 'content-type'), '')
         if pth == '/sitemap.xml' and status.startswith('200'):
-            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', blog_pages.sitemap_extra() + '</urlset>')
+            sx = b''.join(chunks).decode('utf-8').replace('</urlset>', daily_page.sitemap_extra() + blog_pages.sitemap_extra() + '</urlset>')
             sx = re.sub(r'<url>(?:(?!</url>)(?!<lastmod>)[\s\S])*?</url>', lambda x: x.group(0).replace('</loc>', '</loc><lastmod>2026-11-10</lastmod>', 1), sx).encode('utf-8')
             headers = [(k, v) for k, v in headers if k.lower() != 'content-length'] + [('Content-Length', str(len(sx)))]
             start_response(status, headers)
