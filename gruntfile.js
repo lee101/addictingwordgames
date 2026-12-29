@@ -12,16 +12,9 @@ module.exports = function (grunt) {
                     }
                 }
             }
-        },
-        watch: {
-            nunjucks: {
-                files: 'templates/shared/*',
-                tasks: ['nunjucks']
-            }
         }
     });
-    grunt.loadNpmTasks('grunt-contrib-watch');
     grunt.loadNpmTasks('grunt-nunjucks');
 
-    grunt.registerTask('compile', ['nunjucks', 'watch']);
+    grunt.registerTask('compile', ['nunjucks']);
 };
