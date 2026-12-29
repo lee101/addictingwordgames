@@ -245,6 +245,22 @@ def test_flash_metadata_rejects_non_swf_records(flash_repo):
     assert response.status_int == 404
 
 
+@pytest.mark.parametrize("token", [None, ""])
+def test_unconfigured_stream_is_unavailable(flash_repo, monkeypatch, token):
+    if token is None:
+        monkeypatch.delenv("FLASH_STREAM_AUTH_TOKEN", raising=False)
+    else:
+        monkeypatch.setenv("FLASH_STREAM_AUTH_TOKEN", token)
+    assert _dispatch("/api/flash/g5/stream").status_int == 503
+
+
+def test_stream_requires_signer(flash_repo, monkeypatch):
+    monkeypatch.delenv("FLASH_STREAM_SIGNING_SECRET", raising=False)
+    monkeypatch.setattr(flash_services, "flash_stream_service", FlashStreamService(flash_repo))
+    response = _dispatch("/api/flash/g5/stream", headers={"X-Flash-Token": "test-token"})
+    assert response.status_int == 503
+
+
 def test_flash_stream_requires_token(flash_repo):
     flash_repo.add(
         FlashGameEntity(

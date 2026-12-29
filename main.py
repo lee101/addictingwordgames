@@ -1,5 +1,8 @@
 #!/usr/bin/env python
+import hmac
 import json
+
+from runtime_security import public_id, session_secret
 from copy import deepcopy
 from random import choice
 
@@ -49,18 +52,19 @@ except (ImportError, TypeError):
 from ws import ws
 
 FACEBOOK_APP_ID = "138831849632195"
-FACEBOOK_APP_SECRET = "93986c9cdd240540f70efaea56a9e3f2"
 
 config = {}
 config['webapp2_extras.sessions'] = dict(
-    secret_key='93986c9cdd240540f70efaea56a9e3f2')
+    secret_key=session_secret())
 
 JINJA_ENVIRONMENT = jinja2.Environment(
     loader=jinja2.FileSystemLoader(os.path.dirname(__file__)))
     # extensions=['jinja2.ext.autoescape'])
 
-# Force debug mode for local development - set to False for production
-LOCAL_DEBUG = os.environ.get('LOCAL_DEBUG', 'true').lower() == 'true'
+JINJA_ENVIRONMENT.globals["firebase_web_api_key"] = public_id("AWG_FIREBASE_WEB_API_KEY")
+if not JINJA_ENVIRONMENT.globals["firebase_web_api_key"]:
+    raise RuntimeError("Set the Firebase web application key before starting the application")
+LOCAL_DEBUG = os.environ.get("LOCAL_DEBUG", "").lower() == "true"
 
 # Use R2 bucket for static assets in production, local for CSS/JS in dev
 if LOCAL_DEBUG or GameOnUtils.debug:
@@ -376,6 +380,9 @@ class FlashApiStreamHandler(ApiHandler):
 
         try:
             payload = flash_services.flash_stream_service.get_stream_payload(game_id)
+        except flash_services.StreamNotConfigured:
+            self.render_error(503, "Streaming is not configured.")
+            return
         except flash_services.FlashGameNotFoundError as err:
             self.render_error(404, str(err))
             return
@@ -383,11 +390,12 @@ class FlashApiStreamHandler(ApiHandler):
         self.render_json(payload)
 
     def _is_authorized(self):
-        expected_token = os.environ.get('FLASH_STREAM_AUTH_TOKEN', 'development-token')
+        expected_token = os.environ.get("FLASH_STREAM_AUTH_TOKEN")
         if not expected_token:
-            return True
-        provided = self.request.headers.get(self.AUTH_HEADER) or self.request.get('token')
-        if provided != expected_token:
+            self.render_error(503, "Streaming is not configured.")
+            return False
+        provided = self.request.headers.get(self.AUTH_HEADER, "")
+        if not hmac.compare_digest(provided.encode(), expected_token.encode()):
             self.render_error(401, "Missing or invalid stream authorization token.")
             return False
         return True

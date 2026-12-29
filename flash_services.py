@@ -51,6 +51,10 @@ class InvalidPageTokenError(FlashApiError):
     """Raised when the supplied page token cannot be decoded."""
 
 
+class StreamNotConfigured(FlashApiError):
+    pass
+
+
 class FlashGameNotFoundError(FlashApiError):
     """Raised when a Flash game cannot be found."""
 
@@ -279,17 +283,15 @@ class FlashStreamService:
         expiry_seconds: Optional[int] = None,
     ) -> None:
         self._repository = repository
-        self._signing_secret = (
-            signing_secret
-            or os.environ.get("FLASH_STREAM_SIGNING_SECRET")
-            or "development-signing-secret"
-        )
+        self._signing_secret = signing_secret or os.environ.get("FLASH_STREAM_SIGNING_SECRET")
         ttl = expiry_seconds
         if ttl is None:
             ttl = _env_int("FLASH_STREAM_URL_TTL", self.DEFAULT_EXPIRY_SECONDS)
         self._expiry_seconds = max(1, int(ttl))
 
     def get_stream_payload(self, game_id: str) -> dict:
+        if not self._signing_secret:
+            raise StreamNotConfigured
         game = self._repository.get(game_id)
         if not game or not game.is_active or not is_flash_storage_path(game.storage_path):
             raise FlashGameNotFoundError(f"No Flash game found for id '{game_id}'.")

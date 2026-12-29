@@ -405,21 +405,21 @@
     <script>
         // Initialize Firebase
         var config = {
-            apiKey: "AIzaSyBqfxiizjd4h5z_HOJ-3aCWy2_hgghfOWo",
+            apiKey: "{{ firebase_web_api_key | default('') }}",
             authDomain: "addictingwordgames.firebaseapp.com",
             databaseURL: "https://addictingwordgames.firebaseio.com",
             projectId: "addictingwordgames",
             storageBucket: "addictingwordgames.appspot.com",
             messagingSenderId: "972112451973"
         };
-        firebase.initializeApp(config);
+        if (config.apiKey) firebase.initializeApp(config);
         // User
         window.has_purchased = false;
-        firebase.auth().onAuthStateChanged(function (user) {
+        if (config.apiKey) firebase.auth().onAuthStateChanged(function (user) {
             if (user) {
                 // User is signed in.
                 window.firebaseUser = user
-                th('identify', user.uid);
+                if (window.th) th('identify', user.uid);
                 $('#sign-up').hide();
                 $('#log-in').hide();
                 $('#log-out').show();
@@ -458,7 +458,7 @@
                 dialogPolyfill.registerDialog(dialog);
             }
             dialog.showModal();
-            th('track', 'paywall_open', {surface: 'timed_prompt', plan: 'lifetime'});
+            if (window.th) th('track', 'paywall_open', {surface: 'timed_prompt', plan: 'lifetime'});
             dialog.querySelector('.closes-modal').addEventListener('click', function () {
                 dialog.close();
             });
@@ -651,17 +651,18 @@
                     try {
                         if (window.sessionStorage) sessionStorage.setItem('awg_pay_prompted', '1');
                     } catch (e) {}
-                    th('track', 'paywall_open', {surface: 'timed_prompt', plan: 'lifetime'});
+                    if (window.th) th('track', 'paywall_open', {surface: 'timed_prompt', plan: 'lifetime'});
                 }
                 var c = dialog.querySelector('.closes-modal');
                 if (c) c.onclick = function () { dialog.close(); };
             }
             window.signout = function () {
-                if (window.firebase) firebase.auth().signOut().catch(function () {});
+                if (window.firebase && firebase.apps.length) firebase.auth().signOut().catch(function () {});
             };
             function initAuth() {
+                if (!"{{ firebase_web_api_key | default('') }}") return;
                 firebase.initializeApp({
-                    apiKey: "AIzaSyBqfxiizjd4h5z_HOJ-3aCWy2_hgghfOWo",
+                    apiKey: "{{ firebase_web_api_key | default('') }}",
                     authDomain: "addictingwordgames.firebaseapp.com",
                     databaseURL: "https://addictingwordgames.firebaseio.com",
                     projectId: "addictingwordgames",
@@ -671,7 +672,7 @@
                 firebase.auth().onAuthStateChanged(function (user) {
                     if (!user) { window.setTimeout(payPrompt, 60 * 1000); return; }
                     window.firebaseUser = user;
-                    th('identify', user.uid);
+                    if (window.th) th('identify', user.uid);
                     show('sign-up', false); show('log-in', false); show('log-out', true);
                     post('/api/create-user', {email: user.email, emailVerified: user.emailVerified, uid: user.uid, photoURL: user.photoURL || '', token: ''});
                     fetch('/api/get-user?email=' + encodeURIComponent(user.email), {cache: 'no-store'})
